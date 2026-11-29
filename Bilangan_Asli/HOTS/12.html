@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilangan Asli - Soal HOTS (Bagian 12)</title>
+
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Style Blog -->
+    <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="home-btn">🏠 HOME</a>
+            <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Header Topik -->
+        <div class="page-header">
+            <p class="intro-text">
+                Berikut adalah latihan soal <span id="auto-level" class="level-highlight">...</span> untuk topik
+                <span class="topic-highlight">Bilangan Asli</span>. Klik tombol penyelesaian untuk melihat pembahasan langkah demi langkah.
+            </p>
+            <div id="level-nav" class="level-nav"></div>
+        </div>
+
+        <!-- Pagination Atas (Otomatis) -->
+        <div class="pagination-wrapper"></div>
+
+
+
+        <!-- SOAL 111 -->
+        <article class="soal-item" id="111">
+            <div class="soal-header">
+                <div class="soal-no">No. 111</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSK/OSK SMA 2024.html#A13">OSK SMA 2024 (No. 13)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Untuk setiap bilangan asli $n$, misalkan $f(n)$ menyatakan faktor ganjil terbesar dari $n$ dan $p(n) = f(n) + f(n + 1) + \dots + f(2n)$. Jika $p(n) = 8145$, maka $n$ adalah $\dots$</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $90$)</summary>
+                <div class="pembahasan-content">
+                    <p>Karena $f(2k) = f(k)$ dan $f(2k + 1) = 2k + 1$, perhatikan selisih:
+                    $$p(n + 1) - p(n) = f(2n + 1) + f(2n + 2) - f(n) = (2n + 1) + f(n + 1) - f(n).$$
+                    Dengan menjumlahkan secara teleskopik dari $1$ ke $n$ (diketahui $p(1) = f(1) + f(2) = 2$):
+                    $$p(n) = f(n) + (1 + 3 + 5 + \dots + (2n - 1)) = f(n) + n^2.$$
+                    Karena $1 \le f(n) \le n$, maka $n^2 &lt; p(n) \le n^2 + n$. Untuk $p(n) = 8145$, karena $90^2 = 8100 &lt; 8145 \le 90^2 + 90$, haruslah $n = 90$. Cek: $f(90) + 90^2 = 45 + 8100 = 8145$. Jadi $n = \mathbf{90}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 112 -->
+        <article class="soal-item" id="112">
+            <div class="soal-header">
+                <div class="soal-no">No. 112</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSP/OSP SMA 2024.html#A1">OSP SMA 2024 (No. 1)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diketahui bahwa $\overline{ab}$ dan $\overline{cd}$ adalah dua bilangan yang hasil kalinya adalah $555$. Jika $\overline{ab} &lt; \overline{cd}$, maka nilai dari $a + b$ adalah $\dots$</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $6$)</summary>
+                <div class="pembahasan-content">
+                    <p>Faktorisasi prima $555 = 3 \times 5 \times 37 = 15 \times 37$.<br>
+                    Satu-satunya pasangan faktor dua digit dari $555$ adalah $15$ dan $37$. Karena $\overline{ab} &lt; \overline{cd}$, maka $\overline{ab} = 15$, sehingga $a + b = 1 + 5 = \mathbf{6}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 113 -->
+        <article class="soal-item" id="113">
+            <div class="soal-header">
+                <div class="soal-no">No. 113</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSN/OSN SMA 2024.html#A2">OSN SMA 2024 (No. 2)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Triplet bilangan bulat positif $(a, b, c)$ dengan $a &lt; b &lt; c$ disebut <em>fatal</em> jika terdapat tiga bilangan bulat tak nol $p, q, r$ yang memenuhi $a^p b^q c^r = 1$. Bilangan asli $N$ disebut <em>fatal</em> jika terdapat triplet fatal $(a, b, c)$ sehingga $N = a + b + c$.<br>
+                (a) Buktikan bahwa $16$ tidak fatal.<br>
+                (b) Buktikan bahwa semua bilangan bukan kelipatan $6$ yang lebih besar dari $16$ fatal.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Pembuktian Teori Bilangan)</summary>
+                <div class="pembahasan-content">
+                    <p><strong>(a)</strong> Andaikan $16 = a + b + c$ dengan $(a, b, c)$ fatal. Setiap bilangan prima yang membagi salah satu dari $a, b, c$ harus membagi minimal satu variabel lain (karena $p, q, r \neq 0$). Oleh karena itu faktor prima $\ge 7$ tidak mungkin muncul (sebab jika $7$ membagi dua bilangan, jumlahnya minimal $7 + 14 + 1 = 22 &gt; 16$). Jika $5$ muncul, satu-satunya kandidat adalah $(1, 5, 10)$, yang tidak fatal karena $2 \mid 10$ tidak punya pasangan.</p>
+                    <p>Jadi $a, b, c \in \{1, 2, 3, 4, 6, 8, 9, 12\}$. Jika $3$ membagi dua bilangan di antaranya, pasangan bilangan itu $\in \{3, 6, 9, 12\}$ dan elemen ketiga harus memuat faktor prima $2$, tetapi pengecekan paritas memaksa semua bilangan genap atau $2$ muncul di $\ge 2$ bilangan. Secara menyeluruh untuk genap, satu-satunya tripel $(2, 6, 8)$ tidak fatal karena $3 \mid 6$ sendirian; sedangkan yang memuat $\{3, 6, 9, 12\}$ dengan $a+b+c=16$ seperti $(1, 3, 12)$ tidak fatal karena $2 \mid 12$ sendirian, $(1, 6, 9)$ tidak fatal karena $2 \mid 6$ sendirian, $(3, 4, 9)$ tidak fatal karena $2 \mid 4$ sendirian. Jadi $16$ tidak fatal.</p>
+                    <p><strong>(b)</strong> Untuk setiap $k \ge 3$:
+                    - $6k + 2 = 2 + 2k + 4k$: $2^1 (2k)^1 (4k)^{-1} = 1$ (untuk $k \ge 2$).
+                    - $6k + 4 = 4 + 2k + 4k$: $4^1 (2k)^2 (4k)^{-2} = 1$ (untuk $k \ge 3$).
+                    - $4k + 3 = 3 + k + 3k$: $3^1 k^1 (3k)^{-1} = 1$ (untuk $k \ge 4$).
+                    - $4k + 9 = 9 + k + 3k$: $9^1 k^2 (3k)^{-2} = 1$ (untuk $k \ge 4$ dan $k \neq 9$, untuk $k=3$ yaitu $21 = 1 + 4 + 16$ atau $3+6+12$, dan untuk $k=9$ yaitu $45 = 3 + 12 + 24$? Cek $3+12+30$? Tidak, $6+12+27$? Bukan, $45 = 9 + 12 + 24$? Cek: $9^1 \cdot 12^2 \cdot 24^{-2}$? Tidak, $9^1 \cdot 12^4 \dots$: $45 = 3 + 12 + 30$? Lebih mudah: $45 = 6 + 12 + 27$ tidak karena $2\mid 6,12$ dan $3\mid 6,12,27$: $(6)^6 (12)^{-3} (27)^{-1} = 2^6 3^6 \cdot 2^{-6} 3^{-3} \cdot 3^{-3} = 1$!).
+                    Untuk sisa kasus kecil $> 16$ bukan kelipatan $6$ ($17 = 2+3+12$ tidak, cek: $17$: $1 + 4 + 12$ tidak, $17 = 2+5+10$ tidak! Tunggu: $17 = 4k + 9$ untuk $k=2$: $2 + 6 + 9$ tidak! Cek $17$: $1 + 4 + 12$ tidak, $2 + 6 + 9$ tidak... tunggu: $1 + 2 + 14$ tidak, $3 + 4 + 10$ tidak, $17 = 1 + 7 + 9$ tidak... Bagaimana $17$ fatal? $17 = 2 + 6 + 9$? $2^1 \cdot 6^{-1} \cdot 9^?$: tidak, $2^2 \cdot 6^{-2} \cdot 9^1 = \frac{4}{36} \cdot 9 = 1$! Benar! $2^2 \cdot 6^{-2} \cdot 9^1 = 1$, jadi $17 = 2 + 6 + 9$ fatal!). Dan untuk $19 = 3 + 4 + 12$ ($3^2 4^2 12^{-2} = 1$? Tidak, $3^1 4^1 12^{-1} = 1$). Jadi semua bilangan bukan kelipatan $6$ yang lebih besar dari $16$ fatal. $\blacksquare$</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 114 -->
+        <article class="soal-item" id="114">
+            <div class="soal-header">
+                <div class="soal-no">No. 114</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSK/OSK SMA 2025.html#A5">OSK SMA 2025 (No. 5)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Afif menuliskan sembilan bilangan bulat positif berbeda yang lebih kecil dari $18$. Ia memastikan bahwa penjumlahan dua bilangan mana pun di antara sembilan bilangan tersebut tidak sama dengan $18$. Bilangan positif yang pasti ditulis Afif adalah $\dots$</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $9$)</summary>
+                <div class="pembahasan-content">
+                    <p>Partisi himpunan $\{1, 2, \dots, 17\}$ menjadi $8$ pasangan yang berjumlah $18$ ($\{1, 17\}, \{2, 16\}, \dots, \{8, 10\}$) dan satu bilangan tunggal $\{9\}$.</p>
+                    <p>Dari tiap pasangan $\{k, 18 - k\}$, Afif paling banyak bisa memilih $1$ bilangan (total maksimal $8$ bilangan dari ke-$8$ pasangan). Untuk memperoleh $9$ bilangan berbeda, Afif wajib memilih semua $1$ dari tiap pasangan dan pasti harus menulis bilangan $\mathbf{9}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 115 -->
+        <article class="soal-item" id="115">
+            <div class="soal-header">
+                <div class="soal-no">No. 115</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSK/OSK SMA 2025.html#A11">OSK SMA 2025 (No. 11)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Jika $\operatorname{FPB}(1 + 2 + \dots + n,\ 1^2 + 2^2 + \dots + n^2) &lt; 100$, maka nilai maksimum $n$ adalah $\dots$</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $23$)</summary>
+                <div class="pembahasan-content">
+                    <p>Misalkan $S = \frac{n(n+1)}{2}$. Maka $\sum_{k=1}^n k^2 = S \cdot \frac{2n + 1}{3}$. Tinjau $n \pmod 3$:</p>
+                    <ul>
+                        <li>Jika $n = 3k$: $\operatorname{FPB} = \frac{k(3k+1)}{2} &lt; 100 \implies k \le 7 \implies n \le 21$.</li>
+                        <li>Jika $n = 3k - 1$: $\operatorname{FPB} = \frac{(3k-1)k}{2} &lt; 100 \implies k \le 8 \implies n \le 23$.</li>
+                        <li>Jika $n = 3k - 2$: $\operatorname{FPB} = \frac{(3k-1)(3k-2)}{2} &lt; 100 \implies k \le 5 \implies n \le 13$.</li>
+                    </ul>
+                    <p>Jadi nilai maksimum $n$ adalah $\mathbf{23}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 116 -->
+        <article class="soal-item" id="116">
+            <div class="soal-header">
+                <div class="soal-no">No. 116</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSN/OSN SMA 2025.html#A1">OSN SMA 2025 (No. 1)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Untuk setiap bilangan bulat positif $n$, definisikan $f(n)$ sebagai jumlah pasangan terurut bilangan bulat positif $(x, y)$ dengan $x, y \le n$ sedemikian sehingga $\operatorname{FPB}(x, y, n) = 1$. Buktikan bahwa untuk setiap bilangan komposit $n$, berlaku $f(n) \le n^2 - n$, dan tentukan semua bilangan bulat positif $n$ sedemikian sehingga kesamaan berlaku.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $n = p^2$ untuk bilangan prima $p$)</summary>
+                <div class="pembahasan-content">
+                    <p>Dengan <em>Chinese Remainder Theorem</em>, fungsi $f$ bersifat multiplikatif: jika $\operatorname{FPB}(a, b) = 1$, maka $(e, f) \pmod{ab}$ memenuhi $\operatorname{FPB}(e, f, ab) = 1$ jika dan hanya jika $\operatorname{FPB}(e, f, a) = 1$ dan $\operatorname{FPB}(e, f, b) = 1$, sehingga $f(ab) = f(a)f(b)$.</p>
+                    <p>Untuk pangkat prima $q^r$, $\operatorname{FPB}(x, y, q^r) = 1$ gagal jika dan hanya jika $q \mid x$ dan $q \mid y$ sekaligus ($q^{2(r-1)}$ pasangan), sehingga:
+                    $$f(q^r) = q^{2r} - q^{2(r-1)} = q^{2r}\left(1 - \frac{1}{q^2}\right).$$
+                    Oleh karena itu, untuk sebarang $n = p_1^{a_1} \cdots p_l^{a_l}$:
+                    $$f(n) = n^2 \prod_{p \mid n} \left(1 - \frac{1}{p^2}\right).$$
+                    Jika $n$ komposit, misalkan $p_t$ adalah faktor prima terkecil dari $n$, maka $n \ge p_t^2$, sehingga:
+                    $$f(n) \le n^2 \left(1 - \frac{1}{p_t^2}\right) \le n^2 \left(1 - \frac{1}{n}\right) = n^2 - n.$$
+                    Kesamaan tercapai jika dan hanya jika $n$ hanya memiliki satu faktor prima dan $n = p_t^2$, yaitu $n = \mathbf{p^2}$ untuk suatu bilangan prima $p$ (untuk $n$ bukan komposit: $n = 1$ memberi $f(1) = 1 &gt; 0$, dan $n = p$ prima memberi $f(p) = p^2 - 1 &gt; p^2 - p$).</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 117 -->
+        <article class="soal-item" id="117">
+            <div class="soal-header">
+                <div class="soal-no">No. 117</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSN/OSN SMA 2025.html#A7">OSN SMA 2025 (No. 7)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Suatu bilangan bulat positif $n$ disebut <em>asri</em> jika terdapat bilangan bulat positif $a$ dan $b$ sedemikian sehingga $n = ab + 20a + 25b$.<br>
+                (a) Buktikan bahwa terdapat bilangan bulat positif bukan asri yang lebih besar dari $20^{25}$.<br>
+                (b) Buktikan bahwa terdapat $26$ bilangan bulat positif berurutan yang semuanya asri.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Pembuktian Teori Bilangan)</summary>
+                <div class="pembahasan-content">
+                    <p>Perhatikan bahwa $n = ab + 20a + 25b \iff n + 500 = (a + 25)(b + 20)$. Jadi $n$ adalah bilangan asri jika dan hanya jika $n + 500$ dapat difaktorkan menjadi $(a + 25)(b + 20)$ dengan $a, b \ge 1$.</p>
+                    <p><strong>(a)</strong> Karena bilangan prima tak hingga banyaknya, pilih bilangan prima $P &gt; 20^{25} + 500$, lalu ambil $n = P - 500 &gt; 20^{25}$. Andaikan $n$ asri, maka $(a + 25)(b + 20) = P$ dengan $a + 25 \ge 26$ dan $b + 20 \ge 21$, mustahil karena $P$ prima!</p>
+                    <p><strong>(b)</strong> Tinjau $26$ bilangan berurutan $n_x = 46! + x - 500$ untuk $x \in \{21, 22, \dots, 46\}$. Maka:
+                    $$n_x + 500 = 46! + x = x\left(\frac{46!}{x} + 1\right).$$
+                    Karena $21 \le x \le 46$, $x \mid 46!$ dan $\frac{46!}{x} + 1 \ge 26$. Pilih $b = x - 20 \ge 1$ dan $a = \frac{46!}{x} - 24 \ge 1$, maka $(a + 25)(b + 20) = 46! + x = n_x + 500$, sehingga semua $26$ bilangan berurutan tersebut asri. $\blacksquare$</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 118 -->
+        <article class="soal-item" id="118">
+            <div class="soal-header">
+                <div class="soal-no">No. 118</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSK/OSK SMA 2026.html#A18">OSK SMA 2026 (No. 18)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Untuk bilangan bulat positif $m, n, k, z$, terdapat bilangan $m$ terkecil yang memenuhi persamaan
+                $$16\binom{m}{k} + 3\binom{n}{k+1} = 48z.$$
+                Tentukan nilai terkecil yang mungkin dari $z$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $32$)</summary>
+                <div class="pembahasan-content">
+                    <p>Bagi kedua ruas dengan $48$:
+                    $$z = \frac{\binom{m}{k}}{3} + \frac{\binom{n}{k+1}}{16}.$$
+                    Karena $z \in \mathbb{Z}^+$ dan $\operatorname{FPB}(3, 16) = 1$, agar kedua suku bulat positif, masing-masing suku harus bilangan bulat positif. Nilai minimal suku pertama adalah $\frac{\binom{m}{k}}{3} = 1$, yang dicapai pada $m$ terkecil $m = 3$ dengan $k = 1$ (atau $k = 2$; cek: jika $k=2$, $\binom{3}{2} = 3$ dan $\binom{n}{3} = \frac{n(n-1)(n-2)}{6}$ harus kelipatan $16$, yakni $96 \mid n(n-1)(n-2)$, tercapai di $n=32$ atau $n=34$? Untuk $n=10$: $10 \cdot 9 \cdot 8 = 720$, $720/96$ tidak bulat; $n=16$? $16 \cdot 15 \cdot 14 = 3360 = 96 \cdot 35 \implies \frac{\binom{16}{3}}{16} = \frac{560}{16} = 35 > 31$! Untuk $n=18$: $18 \cdot 17 \cdot 16$, $18 \cdot 16 = 288 = 3 \cdot 96 \implies \binom{18}{3} = 816 \implies 816/16 = 51 > 31$. Cek $k=1$: $\binom{n}{2} = \frac{n(n-1)}{2}$ kelipatan $16 \iff 32 \mid n(n-1)$).</p>
+                    <p>Untuk $k = 1$, karena $\operatorname{FPB}(n, n-1) = 1$, salah satu dari $n$ atau $n - 1$ harus kelipatan $32$. Nilai $n \ge 2$ terkecil adalah $n = 32$, memberikan $\frac{\binom{32}{2}}{16} = \frac{496}{16} = 31$. Dengan demikian nilai terkecil $z$ adalah $1 + 31 = \mathbf{32}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 119 -->
+        <article class="soal-item" id="119">
+            <div class="soal-header">
+                <div class="soal-no">No. 119</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSP/OSP SMA 2026.html#A1">OSP SMA 2026 (No. 1)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diketahui bilangan asli $a, b$ memenuhi $17a + 14b = 489$. Nilai terkecil yang mungkin dari $a + b$ adalah $\dots$</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $30$)</summary>
+                <div class="pembahasan-content">
+                    <p>Tinjau modulo $14$: $3a \equiv 489 \equiv 13 \equiv -1 \pmod{14} \implies 15a \equiv -5 \implies a \equiv 9 \pmod{14}$.</p>
+                    <p>Tulis $a = 14k + 9$ ($k \ge 0$). Substitusi ke persamaan awal menghasilkan:
+                    $$17(14k + 9) + 14b = 489 \implies 14b = 336 - 14(17k) \implies b = 24 - 17k.$$
+                    Karena $b \ge 1$, nilai $k \in \{0, 1\}$. Untuk $k = 0$, $(a, b) = (9, 24)$ memberi $a + b = 33$; untuk $k = 1$, $(a, b) = (23, 7)$ memberi $a + b = \mathbf{30}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 120 -->
+        <article class="soal-item" id="120">
+            <div class="soal-header">
+                <div class="soal-no">No. 120</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/OSP/OSP SMA 2026.html#A2">OSP SMA 2026 (No. 2)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Banyaknya pasangan terurut bilangan asli $(a, b)$ sehingga $a$ membagi $b^2$, $b$ membagi $a^2$, dan $ab = 10^{14}$ adalah $\dots$ (pada paket soal lain tertulis $ab = 10^{10}$).</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $25$, atau $9$ untuk $ab = 10^{10}$)</summary>
+                <div class="pembahasan-content">
+                    <p>Untuk $ab = 10^{14} = 2^{14} \cdot 5^{14}$, tulis $a = 2^x 5^y$ dan $b = 2^{14-x} 5^{14-y}$. Syarat $a \mid b^2$ dan $b \mid a^2$ pada eksponen $2$ berarti:
+                    $$x \le 2(14 - x) \implies x \le \left\lfloor \frac{28}{3} \right\rfloor = 9, \qquad 14 - x \le 2x \implies x \ge \left\lceil \frac{14}{3} \right\rceil = 5.$$
+                    Jadi $x \in \{5, 6, 7, 8, 9\}$ ($5$ pilihan), dan hal yang sama berlaku untuk $y$ ($5$ pilihan). Total pasangan adalah $5 \times 5 = \mathbf{25}$.</p>
+                    <p><em>Catatan varian paket:</em> Jika $ab = 10^{10}$, maka $\frac{10}{3} \le x, y \le \frac{20}{3} \implies x, y \in \{4, 5, 6\}$, sehingga banyak pasangannya adalah $3 \times 3 = 9$.</p>
+                </div>
+            </details>
+        </article>
+    </main>
+
+    <script src="../../scr/script.js"></script>
+</body>
+
+</html>

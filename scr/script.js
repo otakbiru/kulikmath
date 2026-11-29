@@ -171,20 +171,18 @@ const DAFTAR_TOPIK = [
 ];
 
 /* ==========================================================================
-   1B. DATA ARSIP SOAL KOMPETISI & UJIAN (KTOM, OSN, SNBT, UAS)
+   1B. DATA ARSIP SOAL KOMPETISI & UJIAN
+   - kategori : nama yang tampil di kartu & label navigasi paket (harus unik)
+   - rumpun   : judul kelompok di halaman utama (kartu dengan rumpun sama dikelompokkan)
+   - jenjang  : "SMA" | "SMP" | "Umum" (dipakai untuk filter jenjang)
+   - folder   : lokasi file; beberapa kategori boleh berbagi folder (mis. OSK SMA & OSK SMP)
+   - paket    : urutan bebas; halaman utama otomatis menampilkan yang terbaru lebih dulu
    ========================================================================== */
 const DAFTAR_ARSIP = [
     {
-        kategori: "KTOM",
-        folder: "Arsip_Soal/KTOM",
-        paket: [
-            { judul: "KTOM September 2026", file: "KTOM September 2026.html" },
-            { judul: "KTOM Oktober 2026", file: "KTOM Oktober 2026.html" },
-            { judul: "KTOM November 2026", file: "KTOM November 2026 - Kontes Akhir Tahun 2026 Babak 1.html" },
-        ]
-    },
-    {
-        kategori: "OSK",
+        kategori: "OSK SMA",
+        rumpun: "Olimpiade Sains Nasional (OSN)",
+        jenjang: "SMA",
         folder: "Arsip_Soal/OSK",
         paket: [
             { judul: "OSK SMA 2002", file: "OSK SMA 2002.html" },
@@ -208,39 +206,16 @@ const DAFTAR_ARSIP = [
             { judul: "OSK SMA 2020", file: "OSK SMA 2020.html" },
             { judul: "OSK SMA 2021", file: "OSK SMA 2021.html" },
             { judul: "OSK SMA 2022", file: "OSK SMA 2022.html" },
-            { judul: "OSK SMA 2023", file: "OSK SMA 2023.html" }
+            { judul: "OSK SMA 2023", file: "OSK SMA 2023.html" },
+            { judul: "OSK SMA 2024", file: "OSK SMA 2024.html" },
+            { judul: "OSK SMA 2025", file: "OSK SMA 2025.html" },
+            { judul: "OSK SMA 2026", file: "OSK SMA 2026.html" }
         ]
     },
     {
-        kategori: "OSN",
-        folder: "Arsip_Soal/OSN",
-        paket: [
-            { judul: "OSN SMA 2002", file: "OSN SMA 2002.html" },
-            { judul: "OSN SMA 2003", file: "OSN SMA 2003.html" },
-            { judul: "OSN SMA 2004", file: "OSN SMA 2004.html" },
-            { judul: "OSN SMA 2005", file: "OSN SMA 2005.html" },
-            { judul: "OSN SMA 2006", file: "OSN SMA 2006.html" },
-            { judul: "OSN SMA 2007", file: "OSN SMA 2007.html" },
-            { judul: "OSN SMA 2008", file: "OSN SMA 2008.html" },
-            { judul: "OSN SMA 2009", file: "OSN SMA 2009.html" },
-            { judul: "OSN SMA 2010", file: "OSN SMA 2010.html" },
-            { judul: "OSN SMA 2011", file: "OSN SMA 2011.html" },
-            { judul: "OSN SMA 2012", file: "OSN SMA 2012.html" },
-            { judul: "OSN SMA 2013", file: "OSN SMA 2013.html" },
-            { judul: "OSN SMA 2014", file: "OSN SMA 2014.html" },
-            { judul: "OSN SMA 2015", file: "OSN SMA 2015.html" },
-            { judul: "OSN SMA 2016", file: "OSN SMA 2016.html" },
-            { judul: "OSN SMA 2017", file: "OSN SMA 2017.html" },
-            { judul: "OSN SMA 2018", file: "OSN SMA 2018.html" },
-            { judul: "OSN SMA 2019", file: "OSN SMA 2019.html" },
-            { judul: "OSN SMA 2020", file: "OSN SMA 2020.html" },
-            { judul: "OSN SMA 2021", file: "OSN SMA 2021.html" },
-            { judul: "OSN SMA 2022", file: "OSN SMA 2022.html" },
-            { judul: "OSN SMA 2023", file: "OSN SMA 2023.html" }
-        ]
-    },
-    {
-        kategori: "OSP",
+        kategori: "OSP SMA",
+        rumpun: "Olimpiade Sains Nasional (OSN)",
+        jenjang: "SMA",
         folder: "Arsip_Soal/OSP",
         paket: [
             { judul: "OSP SMA 2002", file: "OSP SMA 2002.html" },
@@ -264,23 +239,111 @@ const DAFTAR_ARSIP = [
             { judul: "OSP SMA 2020", file: "OSP SMA 2020.html" },
             { judul: "OSP SMA 2021", file: "OSP SMA 2021.html" },
             { judul: "OSP SMA 2022", file: "OSP SMA 2022.html" },
-            { judul: "OSP SMA 2023", file: "OSP SMA 2023.html" }
+            { judul: "OSP SMA 2023", file: "OSP SMA 2023.html" },
+            { judul: "OSP SMA 2024", file: "OSP SMA 2024.html" },
+            { judul: "OSP SMA 2025", file: "OSP SMA 2025.html" },
+            { judul: "OSP SMA 2026", file: "OSP SMA 2026.html" }
         ]
     },
     {
-        kategori: "SNBT",
-        folder: "Arsip_Soal/SNBT",
+        kategori: "OSN SMA",
+        rumpun: "Olimpiade Sains Nasional (OSN)",
+        jenjang: "SMA",
+        folder: "Arsip_Soal/OSN",
+        paket: [
+            { judul: "OSN SMA 2002", file: "OSN SMA 2002.html" },
+            { judul: "OSN SMA 2003", file: "OSN SMA 2003.html" },
+            { judul: "OSN SMA 2004", file: "OSN SMA 2004.html" },
+            { judul: "OSN SMA 2005", file: "OSN SMA 2005.html" },
+            { judul: "OSN SMA 2006", file: "OSN SMA 2006.html" },
+            { judul: "OSN SMA 2007", file: "OSN SMA 2007.html" },
+            { judul: "OSN SMA 2008", file: "OSN SMA 2008.html" },
+            { judul: "OSN SMA 2009", file: "OSN SMA 2009.html" },
+            { judul: "OSN SMA 2010", file: "OSN SMA 2010.html" },
+            { judul: "OSN SMA 2011", file: "OSN SMA 2011.html" },
+            { judul: "OSN SMA 2012", file: "OSN SMA 2012.html" },
+            { judul: "OSN SMA 2013", file: "OSN SMA 2013.html" },
+            { judul: "OSN SMA 2014", file: "OSN SMA 2014.html" },
+            { judul: "OSN SMA 2015", file: "OSN SMA 2015.html" },
+            { judul: "OSN SMA 2016", file: "OSN SMA 2016.html" },
+            { judul: "OSN SMA 2017", file: "OSN SMA 2017.html" },
+            { judul: "OSN SMA 2018", file: "OSN SMA 2018.html" },
+            { judul: "OSN SMA 2019", file: "OSN SMA 2019.html" },
+            { judul: "OSN SMA 2020", file: "OSN SMA 2020.html" },
+            { judul: "OSN SMA 2021", file: "OSN SMA 2021.html" },
+            { judul: "OSN SMA 2022", file: "OSN SMA 2022.html" },
+            { judul: "OSN SMA 2023", file: "OSN SMA 2023.html" },
+            { judul: "OSN SMA 2024", file: "OSN SMA 2024.html" },
+            { judul: "OSN SMA 2025", file: "OSN SMA 2025.html" },
+            { judul: "OSN SMA 2026", file: "OSN SMA 2026.html" }
+        ]
+    },
+    {
+        kategori: "OSK SMP",
+        rumpun: "Olimpiade Sains Nasional (OSN)",
+        jenjang: "SMP",
+        folder: "Arsip_Soal/OSK",
         paket: []
     },
     {
-        kategori: "TKA",
+        kategori: "OSP SMP",
+        rumpun: "Olimpiade Sains Nasional (OSN)",
+        jenjang: "SMP",
+        folder: "Arsip_Soal/OSP",
+        paket: []
+    },
+    {
+        kategori: "OSN SMP",
+        rumpun: "Olimpiade Sains Nasional (OSN)",
+        jenjang: "SMP",
+        folder: "Arsip_Soal/OSN",
+        paket: []
+    },
+    {
+        kategori: "KTOM",
+        rumpun: "Kontes & Kompetisi",
+        jenjang: "Umum",
+        folder: "Arsip_Soal/KTOM",
+        paket: [
+            { judul: "KTOM September 2026", file: "KTOM September 2026.html" },
+            { judul: "KTOM Oktober 2026", file: "KTOM Oktober 2026.html" },
+            { judul: "KTOM November 2026", file: "KTOM November 2026 - Kontes Akhir Tahun 2026 Babak 1.html" }
+        ]
+    },
+    {
+        kategori: "Kompetisi Lain",
+        rumpun: "Kontes & Kompetisi",
+        jenjang: "Umum",
+        folder: "Arsip_Soal/Kompetisi_Lain",
+        paket: []
+    },
+    {
+        kategori: "TKA SMA",
+        rumpun: "Ujian & Seleksi",
+        jenjang: "SMA",
+        folder: "Arsip_Soal/TKA",
+        paket: []
+    },
+    {
+        kategori: "TKA SMP",
+        rumpun: "Ujian & Seleksi",
+        jenjang: "SMP",
         folder: "Arsip_Soal/TKA",
         paket: [
             { judul: "TKA Matematika SMP 2025", file: "TKA Matematika SMP 2025.html" }
         ]
     },
     {
+        kategori: "SNBT",
+        rumpun: "Ujian & Seleksi",
+        jenjang: "SMA",
+        folder: "Arsip_Soal/SNBT",
+        paket: []
+    },
+    {
         kategori: "UAS",
+        rumpun: "Ujian & Seleksi",
+        jenjang: "Umum",
         folder: "Arsip_Soal/UAS",
         paket: []
     }
@@ -364,6 +427,13 @@ function initSoalAndMateriPage() {
     const isNumericPage = /^\d+\.html$/i.test(fileName);
     const isArsipPage = pathParts.some(p => decodeURIComponent(p).toLowerCase() === "arsip_soal") || fileName.toLowerCase() === "templatearsipsoal.html";
     const isArtikelPage = pathParts.some(p => decodeURIComponent(p).toLowerCase() === "artikel") || fileName.toLowerCase() === "templateartikel.html";
+    // Beberapa kategori bisa berbagi folder (mis. OSK SMA & OSK SMP), jadi cocokkan juga nama filenya
+    const grupArsip = isArsipPage
+        ? (DAFTAR_ARSIP.find(g =>
+            (g.folder.split("/").pop() || "").toLowerCase() === folderType.toLowerCase() &&
+            g.paket.some(p => p.file.toLowerCase() === fileName.toLowerCase())
+        ) || DAFTAR_ARSIP.find(g => g.kategori.toLowerCase() === folderType.toLowerCase()))
+        : null;
     const grupArtikel = isArtikelPage
         ? DAFTAR_ARTIKEL.find(g => {
             const folderTail = (g.folder.split("/").pop() || "").toLowerCase();
@@ -433,6 +503,9 @@ function initSoalAndMateriPage() {
         "HOTS": "HOTS"
     };
     let namaTingkat = levelMap[folderType] || folderType;
+    if (isArsipPage && grupArsip) {
+        namaTingkat = grupArsip.kategori;
+    }
     if (isArtikelPage) {
         namaTingkat = grupArtikel
             ? grupArtikel.kategori
@@ -461,7 +534,6 @@ function initSoalAndMateriPage() {
     const navContainer = document.getElementById("level-nav");
     if (navContainer) {
         if (isArsipPage) {
-            const grupArsip = DAFTAR_ARSIP.find(g => g.kategori.toLowerCase() === folderType.toLowerCase());
             if (grupArsip && grupArsip.paket.length > 0) {
                 navContainer.innerHTML = buildGroupNavHTML(`Paket ${grupArsip.kategori}:`, grupArsip.paket, fileName);
             }
@@ -653,6 +725,27 @@ function escapeHTML(str) {
         .replace(/"/g, "&quot;");
 }
 
+const BULAN_ID = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
+
+function getArsipYear(judul) {
+    const m = String(judul).match(/\b(19|20)\d{2}\b/);
+    return m ? parseInt(m[0], 10) : 0;
+}
+
+function getArsipSortKey(judul) {
+    const lower = String(judul).toLowerCase();
+    const monthIdx = BULAN_ID.findIndex(b => lower.includes(b));
+    return getArsipYear(judul) * 100 + (monthIdx + 1);
+}
+
+// Urutkan paket dari yang terbaru (tahun, lalu bulan); urutan asli dipakai sebagai penentu akhir
+function sortPaketTerbaru(paket) {
+    return paket
+        .map((p, i) => ({ p, i }))
+        .sort((a, b) => (getArsipSortKey(b.p.judul) - getArsipSortKey(a.p.judul)) || (b.i - a.i))
+        .map(x => x.p);
+}
+
 function initIndexPage() {
     const listContainer = document.getElementById("topic-list-container");
     const searchInput = document.getElementById("search-input");
@@ -671,53 +764,191 @@ function initIndexPage() {
     const totalArtikel = DAFTAR_ARTIKEL.reduce((sum, g) => sum + g.artikel.length, 0);
     const totalTopik = DAFTAR_TOPIK.reduce((sum, g) => sum + g.topik.length, 0);
 
+    const statsContainer = document.getElementById("index-stats");
+    if (statsContainer) {
+        statsContainer.innerHTML = `
+          <div class="stat-item"><strong>${totalArsip}</strong><span>paket soal</span></div>
+          <div class="stat-item"><strong>${DAFTAR_ARSIP.filter(g => g.paket.length > 0).length}</strong><span>kategori arsip</span></div>
+          <div class="stat-item"><strong>${totalTopik}</strong><span>topik materi</span></div>
+          <div class="stat-item"><strong>${totalArtikel}</strong><span>artikel</span></div>
+        `;
+    }
+
+    const PREVIEW_COUNT = 4;
+    const RUMPUN_LIST = [...new Set(DAFTAR_ARSIP.map(g => g.rumpun || "Lainnya"))];
+    const JENJANG_LIST = [...new Set(DAFTAR_ARSIP.map(g => g.jenjang).filter(Boolean))];
+
     let activeTab = "semua";
     let activeBidang = "ALL";
-    const expandedBidang = new Set();
+    let activeJenjang = "ALL";
+    // Menyimpan <details> yang sedang terbuka agar tidak tertutup saat daftar dirender ulang
+    const openDetails = new Set();
+
+    function isSearchingNow() {
+        return !!(searchInput && searchInput.value.trim());
+    }
 
     function renderTopicCardHTML(t) {
         return `
-          <div class="topic-card">
-            <div class="topic-name">${t.judul}</div>
+          <article class="topic-card">
+            <h4 class="topic-name">${t.judul}</h4>
             <div class="topic-links">
               <a href="./${t.folder}/Materi/1.html">Materi</a>
               <a href="./${t.folder}/Exercise/1.html">Dasar</a>
               <a href="./${t.folder}/SNBT/1.html">SNBT</a>
               <a href="./${t.folder}/HOTS/1.html">HOTS</a>
             </div>
-          </div>
+          </article>
         `;
     }
 
-    function renderCollectionBlock(heading, collections, itemsKey, unitLabel, query) {
-        const filtered = collections.map(g => ({
+    function paketHref(g, item) {
+        return encodeURI(`./${g.folder}/${item.file}`);
+    }
+
+    function shortPaketLabel(g, item) {
+        const year = getArsipYear(item.judul);
+        let s = item.judul;
+        if (year) s = s.replace(String(year), "");
+        s = s.replace(new RegExp(`^\\s*${escapeRegExp(g.kategori)}\\b`, "i"), "");
+        s = s.replace(/^[\s\-–,:]+|[\s\-–,:]+$/g, "").replace(/\s{2,}/g, " ");
+        return s || (year ? String(year) : item.judul);
+    }
+
+    function renderArsipCard(g, items, isSearching) {
+        const badge = g.jenjang
+            ? `<span class="jenjang-badge jenjang-${g.jenjang.toLowerCase()}">${escapeHTML(g.jenjang)}</span>`
+            : "";
+        const head = `
+          <header class="arsip-card-head">
+            <h4 class="topic-name">${escapeHTML(g.kategori)}</h4>
+            ${badge}
+          </header>`;
+
+        if (items.length === 0) {
+            return `
+              <article class="arsip-card is-empty">
+                ${head}
+                <p class="arsip-empty">Belum ada paket — segera ditambahkan.</p>
+              </article>`;
+        }
+
+        const sorted = sortPaketTerbaru(items);
+        const years = sorted.map(p => getArsipYear(p.judul)).filter(Boolean);
+        const minY = years.length ? Math.min(...years) : 0;
+        const maxY = years.length ? Math.max(...years) : 0;
+        const range = years.length ? (minY === maxY ? `${maxY}` : `${minY}–${maxY}`) : "";
+        const meta = `
+          <p class="arsip-meta">
+            <span class="count-pill">${items.length} paket</span>
+            ${range ? `<span class="arsip-range">${range}</span>` : ""}
+          </p>`;
+
+        const linkHTML = p => `<a href="${paketHref(g, p)}">${escapeHTML(p.judul)}</a>`;
+
+        let body;
+        if (isSearching || sorted.length <= PREVIEW_COUNT + 2) {
+            body = `<div class="arsip-links">${sorted.map(linkHTML).join("")}</div>`;
+        } else {
+            const groups = new Map();
+            sorted.forEach(p => {
+                const y = getArsipYear(p.judul) || "Lainnya";
+                if (!groups.has(y)) groups.set(y, []);
+                groups.get(y).push(p);
+            });
+            const oneEach = [...groups.values()].every(ps => ps.length === 1);
+
+            // Satu paket per tahun (OSK/OSP/OSN): tampilkan grid tahun yang ringkas.
+            // Banyak paket per tahun (KTOM bulanan): kelompokkan per baris tahun.
+            const allList = oneEach
+                ? `<div class="arsip-year-chips">
+                     ${sorted.map(p => `<a href="${paketHref(g, p)}" aria-label="${escapeHTML(p.judul)}">${getArsipYear(p.judul) || escapeHTML(p.judul)}</a>`).join("")}
+                   </div>`
+                : `<div class="arsip-year-list">
+                     ${[...groups].map(([y, ps]) => `
+                       <div class="arsip-year-row">
+                         <span class="arsip-year">${y}</span>
+                         <div class="arsip-year-links">
+                           ${ps.map(p => `<a href="${paketHref(g, p)}" aria-label="${escapeHTML(p.judul)}">${escapeHTML(shortPaketLabel(g, p))}</a>`).join("")}
+                         </div>
+                       </div>`).join("")}
+                   </div>`;
+
+            const key = `arsip:${g.kategori}`;
+            body = `
+              <div class="arsip-links">${sorted.slice(0, PREVIEW_COUNT).map(linkHTML).join("")}</div>
+              <details class="arsip-all" data-details-key="${escapeHTML(key)}" ${openDetails.has(key) ? "open" : ""}>
+                <summary>Lihat semua ${sorted.length} paket</summary>
+                ${allList}
+              </details>`;
+        }
+
+        return `<article class="arsip-card">${head}${meta}${body}</article>`;
+    }
+
+    function renderArsipBlock(query, showEmpty) {
+        const entries = DAFTAR_ARSIP
+            .filter(g => query || activeJenjang === "ALL" || g.jenjang === activeJenjang)
+            .map(g => {
+                const hay = `${g.kategori} ${g.jenjang || ""} ${g.rumpun || ""}`.toLowerCase();
+                const groupMatch = query && hay.includes(query);
+                const items = !query || groupMatch
+                    ? g.paket
+                    : g.paket.filter(p => p.judul.toLowerCase().includes(query));
+                return { g, items };
+            })
+            .filter(e => e.items.length > 0 || (showEmpty && !query));
+
+        if (entries.length === 0) return "";
+
+        const sections = RUMPUN_LIST.map(r => {
+            const es = entries.filter(e => (e.g.rumpun || "Lainnya") === r);
+            if (es.length === 0) return "";
+            const count = es.reduce((s, e) => s + e.items.length, 0);
+            return `
+              <section class="arsip-rumpun">
+                <h3 class="rumpun-heading">${escapeHTML(r)} <span class="rumpun-count">${count} paket</span></h3>
+                <div class="collection-grid">
+                  ${es.map(e => renderArsipCard(e.g, e.items, !!query)).join("")}
+                </div>
+              </section>`;
+        }).join("");
+
+        return `
+          <section class="category-block" aria-labelledby="heading-arsip">
+            <h2 class="category-heading" id="heading-arsip">Arsip Soal Kompetisi &amp; Ujian</h2>
+            ${sections}
+          </section>`;
+    }
+
+    function renderArtikelBlock(query) {
+        const filtered = DAFTAR_ARTIKEL.map(g => ({
             ...g,
-            [itemsKey]: g[itemsKey].filter(item =>
+            artikel: g.artikel.filter(item =>
                 !query ||
                 item.judul.toLowerCase().includes(query) ||
                 g.kategori.toLowerCase().includes(query)
             )
-        })).filter(g => g[itemsKey].length > 0);
+        })).filter(g => g.artikel.length > 0);
 
         if (filtered.length === 0) return "";
         return `
-          <div class="category-block">
-            <h2 class="category-heading">${heading}</h2>
+          <section class="category-block" aria-labelledby="heading-artikel">
+            <h2 class="category-heading" id="heading-artikel">Artikel &amp; Catatan Khusus</h2>
             <div class="collection-grid">
               ${filtered.map(g => `
-                <div class="collection-card">
-                  <div class="collection-head">
-                    <div class="topic-name">${g.kategori}</div>
-                    <span class="count-pill">${g[itemsKey].length} ${unitLabel}</span>
+                <article class="arsip-card">
+                  <header class="arsip-card-head">
+                    <h4 class="topic-name">${escapeHTML(g.kategori)}</h4>
+                    <span class="count-pill">${g.artikel.length} artikel</span>
+                  </header>
+                  <div class="arsip-links">
+                    ${g.artikel.map(item => `<a href="${encodeURI(`./${g.folder}/${item.file}`)}">${escapeHTML(item.judul)}</a>`).join("")}
                   </div>
-                  <div class="collection-links">
-                    ${g[itemsKey].map(item => `<a href="./${g.folder}/${item.file}">${item.judul}</a>`).join("")}
-                  </div>
-                </div>
+                </article>
               `).join("")}
             </div>
-          </div>
-        `;
+          </section>`;
     }
 
     function renderControls(query) {
@@ -729,28 +960,95 @@ function initIndexPage() {
         ];
 
         let ctrlHTML = `
-          <div class="rubric-tabs" role="tablist" aria-label="Filter Rubrik">
-            ${tabs.map(tb => `
-              <button type="button" class="rubric-tab ${!query && activeTab === tb.id ? "active" : ""}" data-tab="${tb.id}">
-                <span>${tb.label}</span>
-                <span class="tab-count">${tb.count}</span>
-              </button>
-            `).join("")}
+          <div class="rubric-tabs" role="group" aria-label="Filter rubrik">
+            ${tabs.map(tb => {
+                const pressed = !query && activeTab === tb.id;
+                return `
+                  <button type="button" class="rubric-tab ${pressed ? "active" : ""}" aria-pressed="${pressed}" data-tab="${tb.id}">
+                    <span>${tb.label}</span>
+                    <span class="tab-count">${tb.count}</span>
+                  </button>`;
+            }).join("")}
           </div>
         `;
 
+        if (!query && activeTab === "arsip" && JENJANG_LIST.length > 1) {
+            ctrlHTML += `
+              <div class="bidang-chips" role="group" aria-label="Filter jenjang">
+                <button type="button" class="bidang-chip ${activeJenjang === "ALL" ? "active" : ""}" aria-pressed="${activeJenjang === "ALL"}" data-jenjang-chip="ALL">Semua Jenjang</button>
+                ${JENJANG_LIST.map(j => {
+                    const count = DAFTAR_ARSIP.filter(g => g.jenjang === j).reduce((s, g) => s + g.paket.length, 0);
+                    return `<button type="button" class="bidang-chip ${activeJenjang === j ? "active" : ""}" aria-pressed="${activeJenjang === j}" data-jenjang-chip="${escapeHTML(j)}">${escapeHTML(j)} (${count})</button>`;
+                }).join("")}
+              </div>
+            `;
+        }
+
         if (!query && activeTab === "topik") {
             ctrlHTML += `
-              <div class="bidang-chips" aria-label="Filter Bidang Topik">
-                <button type="button" class="bidang-chip ${activeBidang === "ALL" ? "active" : ""}" data-bidang-chip="ALL">Semua Bidang</button>
+              <div class="bidang-chips" role="group" aria-label="Filter bidang topik">
+                <button type="button" class="bidang-chip ${activeBidang === "ALL" ? "active" : ""}" aria-pressed="${activeBidang === "ALL"}" data-bidang-chip="ALL">Semua Bidang</button>
                 ${DAFTAR_TOPIK.map(g => `
-                  <button type="button" class="bidang-chip ${activeBidang === g.bidang ? "active" : ""}" data-bidang-chip="${escapeHTML(g.bidang)}">${g.bidang} (${g.topik.length})</button>
+                  <button type="button" class="bidang-chip ${activeBidang === g.bidang ? "active" : ""}" aria-pressed="${activeBidang === g.bidang}" data-bidang-chip="${escapeHTML(g.bidang)}">${g.bidang} (${g.topik.length})</button>
                 `).join("")}
               </div>
             `;
         }
 
         controlsContainer.innerHTML = ctrlHTML;
+    }
+
+    function renderTopicBlock(query, isSearching) {
+        const bidangFilterActive = !isSearching && activeTab === "topik" && activeBidang !== "ALL";
+        const topikGroups = DAFTAR_TOPIK
+            .filter(grup => !bidangFilterActive || grup.bidang === activeBidang)
+            .map(grup => ({
+                bidang: grup.bidang,
+                items: grup.topik.filter(t =>
+                    !query ||
+                    t.judul.toLowerCase().includes(query) ||
+                    grup.bidang.toLowerCase().includes(query)
+                )
+            }))
+            .filter(g => g.items.length > 0);
+
+        if (topikGroups.length === 0) return "";
+
+        if (bidangFilterActive) {
+            const g = topikGroups[0];
+            return `
+              <section class="category-block" aria-labelledby="heading-topik">
+                <h2 class="category-heading" id="heading-topik">${g.bidang} (${g.items.length} topik)</h2>
+                <div class="topic-grid">
+                  ${g.items.map(renderTopicCardHTML).join("")}
+                </div>
+              </section>`;
+        }
+
+        const allExpanded = topikGroups.every(g => openDetails.has(`bidang:${g.bidang}`));
+        return `
+          <section class="category-block" aria-labelledby="heading-topik">
+            <div class="section-header-row">
+              <h2 class="category-heading" id="heading-topik">Materi &amp; Bank Soal per Bidang</h2>
+              ${!isSearching ? `<button type="button" class="toggle-all-btn" data-toggle-all aria-expanded="${allExpanded}">${allExpanded ? "Tutup Semua" : "Buka Semua"}</button>` : ""}
+            </div>
+            <div class="accordion-list">
+              ${topikGroups.map(g => {
+                  const key = `bidang:${g.bidang}`;
+                  const isOpen = isSearching || openDetails.has(key);
+                  return `
+                    <details class="bidang-accordion" data-details-key="${escapeHTML(key)}" ${isOpen ? "open" : ""}>
+                      <summary class="bidang-toggle">
+                        <span class="bidang-title">${g.bidang}</span>
+                        <span class="count-pill">${g.items.length} topik</span>
+                      </summary>
+                      <div class="bidang-panel">
+                        <div class="topic-grid">${g.items.map(renderTopicCardHTML).join("")}</div>
+                      </div>
+                    </details>`;
+              }).join("")}
+            </div>
+          </section>`;
     }
 
     function renderTopics(filterText = "") {
@@ -764,68 +1062,10 @@ function initIndexPage() {
         const showArtikel = isSearching || activeTab === "semua" || activeTab === "artikel";
         const showTopik = isSearching || activeTab === "semua" || activeTab === "topik";
 
-        if (showArsip) {
-            html += renderCollectionBlock("Arsip Soal Kompetisi &amp; Ujian", DAFTAR_ARSIP, "paket", "paket", query);
-        }
-        if (showArtikel) {
-            html += renderCollectionBlock("Artikel &amp; Catatan Khusus", DAFTAR_ARTIKEL, "artikel", "artikel", query);
-        }
-
-        if (showTopik) {
-            const bidangFilterActive = !isSearching && activeTab === "topik" && activeBidang !== "ALL";
-            const topikGroups = DAFTAR_TOPIK
-                .filter(grup => !bidangFilterActive || grup.bidang === activeBidang)
-                .map(grup => ({
-                    bidang: grup.bidang,
-                    items: grup.topik.filter(t =>
-                        !query ||
-                        t.judul.toLowerCase().includes(query) ||
-                        grup.bidang.toLowerCase().includes(query)
-                    )
-                }))
-                .filter(g => g.items.length > 0);
-
-            if (topikGroups.length > 0) {
-                if (bidangFilterActive) {
-                    const g = topikGroups[0];
-                    html += `
-                      <div class="category-block">
-                        <h2 class="category-heading">${g.bidang} (${g.items.length} topik)</h2>
-                        <div class="topic-grid">
-                          ${g.items.map(renderTopicCardHTML).join("")}
-                        </div>
-                      </div>
-                    `;
-                } else {
-                    const allExpanded = topikGroups.every(g => expandedBidang.has(g.bidang));
-                    html += `
-                      <div class="category-block">
-                        <div class="section-header-row">
-                          <h2 class="category-heading">Materi &amp; Bank Soal per Bidang</h2>
-                          ${!isSearching ? `<button type="button" class="toggle-all-btn" data-toggle-all="${allExpanded ? "close" : "open"}">${allExpanded ? "Tutup Semua" : "Buka Semua"}</button>` : ""}
-                        </div>
-                        <div class="accordion-list">
-                          ${topikGroups.map(g => {
-                              const isOpen = isSearching || expandedBidang.has(g.bidang);
-                              return `
-                                <div class="bidang-accordion">
-                                  <button type="button" class="bidang-toggle" aria-expanded="${isOpen}" data-bidang-toggle="${escapeHTML(g.bidang)}">
-                                    <span>${g.bidang}</span>
-                                    <span class="bidang-toggle-right">
-                                      <span class="count-pill">${g.items.length} topik</span>
-                                      <span class="bidang-chevron" aria-hidden="true">▾</span>
-                                    </span>
-                                  </button>
-                                  ${isOpen ? `<div class="bidang-panel"><div class="topic-grid">${g.items.map(renderTopicCardHTML).join("")}</div></div>` : ""}
-                                </div>
-                              `;
-                          }).join("")}
-                        </div>
-                      </div>
-                    `;
-                }
-            }
-        }
+        // Kategori arsip yang masih kosong hanya ditampilkan di tab "Arsip Soal"
+        if (showArsip) html += renderArsipBlock(query, activeTab === "arsip");
+        if (showArtikel) html += renderArtikelBlock(query);
+        if (showTopik) html += renderTopicBlock(query, isSearching);
 
         // Pencarian isi soal & materi seperti daftar post Blogspot (aktif saat minimal 2 karakter)
         if (query.length >= 2 && Array.isArray(window.KULIKMATH_SEARCH_INDEX)) {
@@ -849,8 +1089,8 @@ function initIndexPage() {
 
             if (shownPosts.length > 0) {
                 html += `
-          <div class="category-block search-results-block">
-            <h2 class="category-heading">Daftar Soal & Materi yang Memuat "${escapeHTML(rawQuery)}" (${matchedPosts.length} ditemukan)</h2>
+          <section class="category-block search-results-block">
+            <h2 class="category-heading">Daftar Soal &amp; Materi yang Memuat "${escapeHTML(rawQuery)}" (${matchedPosts.length} ditemukan)</h2>
             <div class="search-post-list">
               ${shownPosts.map(({ item }) => `
                 <a href="${item.u}" class="search-post-card">
@@ -864,12 +1104,12 @@ function initIndexPage() {
                 </a>
               `).join("")}
             </div>
-          </div>
+          </section>
         `;
             }
         }
 
-        listContainer.innerHTML = html || `<p style="color: var(--text-muted);">Tidak ditemukan topik maupun soal dengan kata kunci "${escapeHTML(rawQuery)}".</p>`;
+        listContainer.innerHTML = html || `<p class="empty-state">Tidak ditemukan topik maupun soal dengan kata kunci "${escapeHTML(rawQuery)}".</p>`;
 
         if (query.length >= 2 && typeof renderMathInElement === "function") {
             renderMathInElement(listContainer, {
@@ -889,8 +1129,16 @@ function initIndexPage() {
         if (tabBtn) {
             activeTab = tabBtn.dataset.tab;
             if (activeTab !== "topik") activeBidang = "ALL";
+            if (activeTab !== "arsip") activeJenjang = "ALL";
             if (searchInput && searchInput.value.trim()) searchInput.value = "";
             renderTopics("");
+            return;
+        }
+
+        const jenjangBtn = e.target.closest("[data-jenjang-chip]");
+        if (jenjangBtn) {
+            activeJenjang = jenjangBtn.dataset.jenjangChip;
+            renderTopics(searchInput ? searchInput.value : "");
             return;
         }
 
@@ -901,28 +1149,33 @@ function initIndexPage() {
         }
     });
 
-    listContainer.addEventListener("click", e => {
-        const toggleBtn = e.target.closest("[data-bidang-toggle]");
-        if (toggleBtn) {
-            const bidang = toggleBtn.dataset.bidangToggle;
-            if (expandedBidang.has(bidang)) {
-                expandedBidang.delete(bidang);
-            } else {
-                expandedBidang.add(bidang);
-            }
-            renderTopics(searchInput ? searchInput.value : "");
-            return;
-        }
+    function syncToggleAllButton() {
+        const btn = listContainer.querySelector("[data-toggle-all]");
+        if (!btn) return;
+        const items = listContainer.querySelectorAll(".bidang-accordion");
+        const allOpen = items.length > 0 && Array.prototype.every.call(items, d => d.open);
+        btn.setAttribute("aria-expanded", String(allOpen));
+        btn.textContent = allOpen ? "Tutup Semua" : "Buka Semua";
+    }
 
+    // Event toggle tidak bubble, karena itu dipasang pada fase capture
+    listContainer.addEventListener("toggle", e => {
+        const d = e.target;
+        if (!(d instanceof HTMLDetailsElement) || !d.dataset.detailsKey) return;
+        // Saat mencari, accordion dibuka paksa; jangan simpan status tersebut
+        if (isSearchingNow()) return;
+        if (d.open) openDetails.add(d.dataset.detailsKey);
+        else openDetails.delete(d.dataset.detailsKey);
+        if (d.classList.contains("bidang-accordion")) syncToggleAllButton();
+    }, true);
+
+    listContainer.addEventListener("click", e => {
         const toggleAllBtn = e.target.closest("[data-toggle-all]");
-        if (toggleAllBtn) {
-            if (toggleAllBtn.dataset.toggleAll === "open") {
-                DAFTAR_TOPIK.forEach(g => expandedBidang.add(g.bidang));
-            } else {
-                expandedBidang.clear();
-            }
-            renderTopics(searchInput ? searchInput.value : "");
-        }
+        if (!toggleAllBtn) return;
+        const expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+        listContainer.querySelectorAll(".bidang-accordion").forEach(d => {
+            d.open = expand;
+        });
     });
 
     renderTopics();

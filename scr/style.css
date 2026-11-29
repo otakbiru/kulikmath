@@ -491,6 +491,51 @@ body.is-index-page .page-header {
     margin-bottom: 1.25rem;
 }
 
+.index-hero h1 {
+    font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem);
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+}
+
+.index-hero p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 62ch;
+}
+
+.index-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.index-stats:empty {
+    display: none;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
+    line-height: 1.3;
+}
+
+.stat-item strong {
+    font-size: 1.3rem;
+    color: var(--teal-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-item span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
 .search-box {
     width: 100%;
     padding: 0.9rem 1.2rem;
@@ -592,7 +637,7 @@ body.is-index-page .page-header {
 }
 
 .category-block {
-    margin-bottom: 2rem;
+    margin-bottom: 2.25rem;
 }
 
 .section-header-row {
@@ -638,34 +683,104 @@ body.is-index-page .page-header {
     color: var(--teal-primary);
 }
 
-.collection-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 0.9rem;
+.empty-state {
+    color: var(--text-muted);
 }
 
-.collection-card {
+/* Rumpun arsip (OSN, Kontes, Ujian, ...) */
+.arsip-rumpun + .arsip-rumpun {
+    margin-top: 1.5rem;
+}
+
+.rumpun-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+}
+
+.rumpun-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 0.9rem;
+    align-items: start;
+}
+
+/* Kartu arsip & artikel */
+.arsip-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-top: 3px solid var(--teal-primary);
     border-radius: 10px;
-    padding: 1rem 1.1rem;
+    padding: 0.95rem 1.05rem;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
 }
 
-.collection-head {
+.arsip-card.is-empty {
+    border-style: dashed;
+    border-top-width: 1px;
+    box-shadow: none;
+    background: transparent;
+}
+
+.arsip-card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
 }
 
-.collection-head .topic-name {
-    margin-bottom: 0;
+.arsip-card-head .topic-name {
+    margin: 0;
 }
+
+.arsip-empty {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.arsip-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.arsip-range {
+    font-variant-numeric: tabular-nums;
+}
+
+.jenjang-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+}
+
+.jenjang-sma { color: #0f766e; background: #f0fdfa; }
+.jenjang-smp { color: #4338ca; background: #eef2ff; }
+.jenjang-umum { color: #b45309; background: #fffbeb; }
+
+[data-theme="dark"] .jenjang-sma { color: #5eead4; background: transparent; }
+[data-theme="dark"] .jenjang-smp { color: #a5b4fc; background: transparent; }
+[data-theme="dark"] .jenjang-umum { color: #fcd34d; background: transparent; }
 
 .count-pill {
     font-size: 0.74rem;
@@ -678,13 +793,13 @@ body.is-index-page .page-header {
     white-space: nowrap;
 }
 
-.collection-links {
+.arsip-links {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
 }
 
-.collection-links a {
+.arsip-links a {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -692,7 +807,7 @@ body.is-index-page .page-header {
     text-decoration: none;
     font-size: 0.84rem;
     font-weight: 600;
-    padding: 0.45rem 0.7rem;
+    padding: 0.42rem 0.7rem;
     border-radius: 7px;
     background: var(--bg-subtle);
     color: var(--text-main);
@@ -700,7 +815,7 @@ body.is-index-page .page-header {
     transition: 0.18s ease;
 }
 
-.collection-links a::after {
+.arsip-links a::after {
     content: "›";
     color: var(--teal-primary);
     font-weight: 700;
@@ -708,16 +823,88 @@ body.is-index-page .page-header {
     line-height: 1;
 }
 
-.collection-links a:hover {
+.arsip-links a:hover {
     background: var(--teal-primary);
     border-color: var(--teal-primary);
     color: #ffffff;
 }
 
-.collection-links a:hover::after {
+.arsip-links a:hover::after {
     color: #ffffff;
 }
 
+/* "Lihat semua paket" di dalam kartu arsip */
+.arsip-all {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 0.55rem;
+}
+
+.arsip-all > summary {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--teal-primary);
+}
+
+.arsip-year-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr));
+    gap: 0.35rem;
+    padding-top: 0.6rem;
+}
+
+.arsip-year-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
+    max-block-size: 22rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.arsip-year-row {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.5rem;
+    align-items: start;
+}
+
+.arsip-year {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2rem;
+}
+
+.arsip-year-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.arsip-year-chips a,
+.arsip-year-links a {
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.22rem 0.5rem;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--teal-primary);
+    border: 1px solid var(--teal-light);
+    font-variant-numeric: tabular-nums;
+    transition: 0.18s ease;
+}
+
+.arsip-year-chips a:hover,
+.arsip-year-links a:hover {
+    background: var(--teal-primary);
+    color: #ffffff;
+}
+
+/* Accordion bidang topik (native <details>) */
 .accordion-list {
     display: flex;
     flex-direction: column;
@@ -733,19 +920,11 @@ body.is-index-page .page-header {
 }
 
 .bidang-toggle {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     padding: 0.9rem 1.15rem;
-    background: transparent;
-    border: none;
     color: var(--text-main);
     font-size: 1rem;
     font-weight: 700;
-    text-align: left;
-    cursor: pointer;
     transition: background-color 0.18s ease;
 }
 
@@ -753,20 +932,8 @@ body.is-index-page .page-header {
     background: var(--bg-subtle);
 }
 
-.bidang-toggle-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.bidang-chevron {
-    color: var(--teal-primary);
-    font-size: 0.95rem;
-    transition: transform 0.2s ease;
-}
-
-.bidang-toggle[aria-expanded="false"] .bidang-chevron {
-    transform: rotate(-90deg);
+.bidang-title {
+    flex: 1;
 }
 
 .bidang-panel {
@@ -775,14 +942,75 @@ body.is-index-page .page-header {
     background: var(--bg-body);
 }
 
-.topic-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-    gap: 0.85rem;
-}
-
 .bidang-panel .topic-grid {
     margin-top: 0.75rem;
+}
+
+/* Summary bersama: marker kustom tepat sebelum label */
+.bidang-toggle,
+.arsip-all > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.arsip-all > summary {
+    gap: 0.4ch;
+}
+
+.bidang-toggle::-webkit-details-marker,
+.arsip-all > summary::-webkit-details-marker {
+    display: none;
+}
+
+.bidang-toggle::before,
+.arsip-all > summary::before {
+    content: "";
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: var(--teal-primary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+}
+
+details[open] > .bidang-toggle::before,
+details[open] > summary::before {
+    rotate: 0deg;
+}
+
+.bidang-accordion::details-content,
+.arsip-all::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+.bidang-accordion:not([open])::details-content,
+.arsip-all:not([open])::details-content {
+    block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bidang-toggle::before,
+    .arsip-all > summary::before {
+        transition: rotate 0.2s;
+    }
+
+    .bidang-accordion::details-content,
+    .arsip-all::details-content {
+        transition: block-size, content-visibility;
+        transition-duration: 0.25s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+    }
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+    gap: 0.85rem;
 }
 
 .topic-card {
@@ -833,12 +1061,6 @@ body.is-index-page .page-header {
 }
 
 @media (max-width: 600px) {
-
-    .collection-grid,
-    .topic-grid {
-        grid-template-columns: 1fr;
-    }
-
     .bidang-toggle {
         padding: 0.8rem 0.95rem;
         font-size: 0.95rem;
