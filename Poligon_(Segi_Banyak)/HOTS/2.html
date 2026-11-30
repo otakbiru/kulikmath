@@ -127,6 +127,27 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 14 -->
+        <article class="soal-item" id="14">
+            <div class="soal-header">
+                <div class="soal-no">No. 14</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Juni 2015.html#A5">KTOM Juni 2015 (Bagian A No. 5)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan segi-$8$ beraturan $ABCDEFGH$. Tentukan besar sudut $\angle BCH$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $45^\circ$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1506-5" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Titik-titik sudut segi-$8$ beraturan $ABCDEFGH$ terletak pada satu lingkaran luar dan membagi lingkaran menjadi $8$ busur sama besar masing-masing $\frac{360^\circ}{8} = 45^\circ$.</p>
+                    <p>Sudut keliling $\angle BCH$ menghadap busur $BH$ (melalui $A$), yang terdiri atas $2$ sisi ($BA$ dan $AH$), sehingga besar busur $BH = 2 \times 45^\circ = 90^\circ$. Oleh karena itu:
+                    $$\angle BCH = \frac{1}{2} \times 90^\circ = \mathbf{45^\circ}.$$</p>
+                </div>
+            </details>
+        </article>
     </main>
 
 
@@ -208,6 +229,27 @@
                     g5.buatTitik(M, { label: "M", labelPosition: "right", size: 2.2, color: "#dc2626" });
                     g5.buatTitik(N, { label: "N", labelPosition: "top-left", size: 2.2, color: "#dc2626" });
                     g5.buatTitik(O, { label: "O", labelPosition: "bottom-center", size: 2.0, color: "#0d9488" });
+                }
+            
+                const c5 = document.getElementById("geo-ktom1506-5");
+                if (c5 && !c5.querySelector("svg")) {
+                    const g5 = new GeoSVG(c5, { width: 190, height: 190 });
+                    const cx = 95, cy = 95, r = 68;
+                    const labels = ["A", "B", "C", "D", "E", "F", "G", "H"];
+                    const pts = [];
+                    for (let k = 0; k < 8; k++) {
+                        const ang = -Math.PI / 2 + k * (Math.PI / 4);
+                        pts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+                    }
+                    g5.buatLingkaran({ x: cx, y: cy }, r, { stroke: "#cbd5e1", strokeWidth: 1, fill: "none", dashArray: "3,3" });
+                    g5.buatPoligon(pts, { stroke: "var(--text-main)", strokeWidth: 1.4, fill: "none" });
+                    g5.buatSegmen(pts[1], pts[2], { stroke: "#dc2626", strokeWidth: 1.6 });
+                    g5.buatSegmen(pts[2], pts[7], { stroke: "#dc2626", strokeWidth: 1.6 });
+                    g5.buatSegmen(pts[1], pts[7], { stroke: "#0d9488", strokeWidth: 1.2, dashArray: "3,2" });
+                    const posMap = ["top-center", "top-right", "right", "bottom-right", "bottom-center", "bottom-left", "left", "top-left"];
+                    pts.forEach((p, i) => {
+                        g5.buatTitik(p, { label: labels[i], labelPosition: posMap[i], size: 2.0, color: (i === 1 || i === 2 || i === 7) ? "#dc2626" : "var(--text-main)" });
+                    });
                 }
             }
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);

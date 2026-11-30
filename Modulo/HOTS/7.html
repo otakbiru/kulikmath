@@ -130,6 +130,110 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 65 -->
+        <article class="soal-item" id="65">
+            <div class="soal-header">
+                <div class="soal-no">No. 65</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Agustus 2015.html#A8">KTOM Agustus 2015 (Bagian A No. 8)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Tentukan banyaknya pasangan terurut $(a, b, c)$ demikian sehingga
+                $$a - bc^2 \equiv 1 \pmod{13}, \qquad ac + b \equiv 4 \pmod{13}$$
+                di mana $0 \le a < 13$, $0 \le b < 13$, dan $0 \le c < 13$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $23$)</summary>
+                <div class="pembahasan-content">
+                    <p>Substitusi $a \equiv bc^2 + 1 \pmod{13}$ ke kongruensi kedua:
+                    $$(bc^2 + 1)c + b \equiv 4 \pmod{13} \iff b(c^3 + 1) \equiv 4 - c \pmod{13}.$$
+                    Dalam $\mathbb{Z}_{13}$, akar-akar $c^3 \equiv -1$ adalah $c \in \{4, 10, 12\}$:</p>
+                    <ul>
+                        <li>$c = 4$: ruas kiri dan kanan keduanya $\equiv 0 \pmod{13}$, sehingga seluruh $13$ nilai $b$ memenuhi ($13$ solusi).</li>
+                        <li>$c \in \{10, 12\}$: ruas kiri $\equiv 0$, ruas kanan $\not\equiv 0$ ($0$ solusi).</li>
+                        <li>$10$ nilai $c$ sisanya: $c^3 + 1 \not\equiv 0 \pmod{13}$, sehingga untuk tiap $c$ ada tepat $1$ solusi $b$ dan $a$ ($10$ solusi).</li>
+                    </ul>
+                    <p>Total pasangan terurut adalah $13 + 0 + 10 = \mathbf{23}$.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 66 -->
+        <article class="soal-item" id="66">
+            <div class="soal-header">
+                <div class="soal-no">No. 66</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Agustus 2015.html#A10">KTOM Agustus 2015 (Bagian A No. 10)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Definisikan barisan $a_n$ sebagai $a_n = \lceil (9 + \sqrt{69})^n \rceil$. Tentukan banyak bilangan dari $a_1, a_2, \dots, a_{1000}$ yang habis dibagi $9$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $999$)</summary>
+                <div class="pembahasan-content">
+                    <p>Misalkan $x = 9 + \sqrt{69}$ dan $y = 9 - \sqrt{69} \in (0, 1)$, sehingga $S_n = x^n + y^n \in \mathbb{Z}$ dan $a_n = \lceil S_n - y^n \rceil = S_n$. Karena $x, y$ akar dari $t^2 - 18t + 12 = 0$, berlaku rekurensi $S_n = 18 S_{n-1} - 12 S_{n-2}$ dengan $S_1 = 18$ dan $S_2 = 18^2 - 24 = 300$.</p>
+                    <p>Dalam modulo $9$, $S_n \equiv -3 S_{n-2} \pmod 9$. Karena $S_1 \equiv 0 \pmod 9$, semua suku ganjil habis dibagi $9$. Untuk suku genap, $S_2 = 300 \equiv 3 \pmod 9$, lalu $S_4 \equiv -3(3) \equiv 0 \pmod 9$, sehingga semua $S_{2k}$ dengan $k \ge 2$ juga habis dibagi $9$. Jadi hanya $a_2$ yang tidak habis dibagi $9$, menyisakan $1000 - 1 = \mathbf{999}$ bilangan.</p>
+                </div>
+            </details>
+        </article>
+
+        <!-- SOAL 67 -->
+        <article class="soal-item" id="67">
+            <div class="soal-header">
+                <div class="soal-no">No. 67</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Agustus 2015.html#A15">KTOM Agustus 2015 (Bagian B No. 1)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Di Zimbabwe, ada $3$ jenis penyakit singa: sakit perut, sakit gigi, dan sakit kepala. Di sebuah kebun binatang, ada $24$ ekor singa sakit perut, $25$ ekor singa sakit gigi, dan $26$ ekor singa sakit kepala. Jika $2$ singa dengan penyakit berbeda bertemu, penyakit mereka berubah menjadi penyakit yang ketiga. Apakah kita dapat mengatur pertemuan para singa agar semua singa memiliki penyakit yang sama? Buktikan secara matematis.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: Tidak dapat)</summary>
+                <div class="pembahasan-content">
+                    <p>Misalkan banyak singa sakit perut, gigi, dan kepala berturut-turut $(a, b, c)$, awalnya $(24, 25, 26)$. Setiap kali dua singa berbeda penyakit bertemu, misalnya sakit perut dan sakit gigi, $(a, b, c)$ berubah menjadi $(a - 1, b - 1, c + 2)$.</p>
+                    <p>Perhatikan selisih $(b - a) \bmod 3$:
+                    $$(b - 1) - (a - 1) = b - a, \qquad (c + 2) - (b - 1) = (c - b) + 3 \equiv c - b \pmod 3.$$
+                    Jadi selisih banyaknya dua jenis penyakit selalu invarian dalam modulo $3$. Awalnya $b - a = 25 - 24 \equiv 1 \pmod 3$. Jika semua $75$ singa berakhir berpenyakit sama, dua di antara $(a, b, c)$ bernilai $0$ dan satu bernilai $75$, sehingga selisihnya $75 - 0 \equiv 0 \pmod 3$ (atau $0 - 0 \equiv 0$). Karena $1 \not\equiv 0 \pmod 3$, tidak mungkin seluruh singa memiliki penyakit yang sama.</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 68 -->
+        <article class="soal-item" id="68">
+            <div class="soal-header">
+                <div class="soal-no">No. 68</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Juli 2015.html#A18">KTOM Juli 2015 (Bagian A No. 18)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan himpunan $S = \{1, 11, 111, 1111, \dots\}$. Suatu bilangan disebut bersifat <em>kuat</em> jika bilangan tersebut membagi habis setidaknya satu anggota himpunan $S$. Ada berapakah bilangan kuat yang merupakan anggota himpunan $\{1, 2, \dots, 1000\}$?</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $400$)</summary>
+                <div class="pembahasan-content">
+                    <p>Setiap anggota $S$ berbentuk $\frac{10^m - 1}{9}$, sehingga $k \mid \frac{10^m - 1}{9} \iff 10^m \equiv 1 \pmod{9k}$. Hal ini terpenuhi untuk suatu $m \ge 1$ jika dan hanya jika $\gcd(10, 9k) = 1$ (yakni $\gcd(k, 10) = 1$, dengan $m = \varphi(9k)$ menurut Teorema Euler).</p>
+                    <p>Banyak bilangan di $\{1, \dots, 1000\}$ yang relatif prima dengan $10$ adalah $\frac{4}{10} \times 1000 = \mathbf{400}$.</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 69 -->
+        <article class="soal-item" id="69">
+            <div class="soal-header">
+                <div class="soal-no">No. 69</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Oktober 2015.html#A6">KTOM Oktober 2015 (Bagian A No. 6)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Misalkan $N$ adalah banyaknya <em>tuple</em> bilangan bulat terurut $(a, b, c, d)$ dengan $a, b, c, d \in \{0, 1, \dots, 10\}$ yang memenuhi $ab - cd$ habis dibagi $11$. Tentukan tiga digit pertama dari $N$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $144$)</summary>
+                <div class="pembahasan-content">
+                    <p>Dalam $\mathbb{F}_{11}$, untuk residu $r = 0$, banyaknya pasangan $(a, b)$ dengan $ab \equiv 0 \pmod{11}$ adalah $11^2 - 10^2 = 21$. Untuk masing-masing dari $10$ residu tak nol $r \in \{1, \dots, 10\}$, terdapat tepat $10$ pasangan $(a, b)$ dengan $ab \equiv r \pmod{11}$.</p>
+                    <p>Dengan demikian, banyaknya tuple dengan $ab \equiv cd \pmod{11}$ adalah $N = 21^2 + 10 \cdot 10^2 = 441 + 1000 = 1441$. Tiga digit pertama dari $N$ adalah $\mathbf{144}$.</p>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script src="../../scr/script.js"></script>

@@ -1,4 +1,73 @@
 /* ==========================================================================
+   0. KONFIGURASI BANNER IKLAN / SPONSOR (EDIT DI SINI)
+   - Taruh gambar banner di folder "ads/" (misal: "ads/banner-top.png").
+   - Selama "gambar" masih kosong (""), tampil placeholder jika tampilkanPlaceholder: true.
+   - Otomatis disembunyikan saat halaman dicetak / simpan PDF (@media print).
+   ========================================================================== */
+const KONFIGURASI_IKLAN = {
+    aktif: true,
+    tampilkanPlaceholder: true,
+    slot: {
+        // Halaman awal (index.html)
+        indexTop: {
+            aktif: true,
+            label: "Iklan / Sponsor",
+            gambar: "",        // contoh: "ads/index-top.png"
+            gambarMobile: "",  // opsional: "ads/index-top-mobile.png"
+            tautan: "#",       // contoh: "https://..."
+            alt: "Banner Iklan Atas",
+            ukuran: "728 × 90"
+        },
+        indexMid: {
+            aktif: true,
+            label: "Iklan / Sponsor",
+            gambar: "",
+            gambarMobile: "",
+            tautan: "#",
+            alt: "Banner Iklan Tengah",
+            ukuran: "728 × 90"
+        },
+        indexBottom: {
+            aktif: true,
+            label: "Iklan / Sponsor",
+            gambar: "",
+            gambarMobile: "",
+            tautan: "#",
+            alt: "Banner Iklan Bawah",
+            ukuran: "728 × 90"
+        },
+        // Halaman soal, arsip soal, materi, & artikel
+        pageTop: {
+            aktif: true,
+            label: "Iklan / Sponsor",
+            gambar: "",
+            gambarMobile: "",
+            tautan: "#",
+            alt: "Banner Halaman Atas",
+            ukuran: "728 × 90"
+        },
+        pageMid: {
+            aktif: true,
+            label: "Iklan / Sponsor",
+            gambar: "",
+            gambarMobile: "",
+            tautan: "#",
+            alt: "Banner Halaman Tengah",
+            ukuran: "728 × 90"
+        },
+        pageBottom: {
+            aktif: true,
+            label: "Iklan / Sponsor",
+            gambar: "",
+            gambarMobile: "",
+            tautan: "#",
+            alt: "Banner Halaman Bawah",
+            ukuran: "728 × 90"
+        }
+    }
+};
+
+/* ==========================================================================
    1. DATA DAFTAR TOPIK (UNTUK HALAMAN UTAMA INDEX.HTML)
    Tambahkan topik baru Anda di dalam array ini sesuai bidangnya.
    ========================================================================== */
@@ -305,6 +374,11 @@ const DAFTAR_ARSIP = [
         jenjang: "Umum",
         folder: "Arsip_Soal/KTOM",
         paket: [
+            { judul: "KTOM Juni 2015", file: "KTOM Juni 2015.html" },
+            { judul: "KTOM Juli 2015", file: "KTOM Juli 2015.html" },
+            { judul: "KTOM Agustus 2015", file: "KTOM Agustus 2015.html" },
+            { judul: "KTOM September 2015", file: "KTOM September 2015.html" },
+            { judul: "KTOM Oktober 2015", file: "KTOM Oktober 2015.html" },
             { judul: "KTOM September 2026", file: "KTOM September 2026.html" },
             { judul: "KTOM Oktober 2026", file: "KTOM Oktober 2026.html" },
             { judul: "KTOM November 2026", file: "KTOM November 2026 - Kontes Akhir Tahun 2026 Babak 1.html" }
@@ -445,10 +519,30 @@ function initSoalAndMateriPage() {
     if (isArsipPage) {
         document.body.classList.add("is-arsip-page");
 
-        // Tambahkan tombol Cetak / PDF di navbar khusus halaman Arsip Soal
+        // Tambahkan pemilih mode cetak & tombol Cetak / PDF di navbar khusus halaman Arsip Soal
         const navBarContainer = document.querySelector(".navbar .nav-container");
         const themeBtn = document.getElementById("theme-toggle");
+        const PRINT_MODE_KEY = "kulikmath_arsip_print_mode";
+        const savedPrintMode = localStorage.getItem(PRINT_MODE_KEY) || "with-solutions";
+        document.body.classList.toggle("print-soal-only", savedPrintMode === "questions-only");
+
         if (navBarContainer && !document.getElementById("print-arsip-btn")) {
+            const modeSelect = document.createElement("select");
+            modeSelect.id = "print-mode-select";
+            modeSelect.className = "theme-btn print-mode-select";
+            modeSelect.setAttribute("aria-label", "Mode cetak arsip soal");
+            modeSelect.title = "Pilih isi saat dicetak / PDF";
+            modeSelect.innerHTML = `
+                <option value="with-solutions">Cetak: Soal + Pembahasan</option>
+                <option value="questions-only">Cetak: Hanya Soal</option>
+            `;
+            modeSelect.value = savedPrintMode === "questions-only" ? "questions-only" : "with-solutions";
+            modeSelect.addEventListener("change", () => {
+                const mode = modeSelect.value;
+                localStorage.setItem(PRINT_MODE_KEY, mode);
+                document.body.classList.toggle("print-soal-only", mode === "questions-only");
+            });
+
             const printBtn = document.createElement("button");
             printBtn.id = "print-arsip-btn";
             printBtn.type = "button";
@@ -461,6 +555,7 @@ function initSoalAndMateriPage() {
                         new Promise(resolve => setTimeout(resolve, 1500))
                     ]);
                 }
+                prepareArsipDetailsForPrint();
                 fitEquationsForPrint();
                 window.print();
             });
@@ -468,9 +563,11 @@ function initSoalAndMateriPage() {
                 const actionsWrap = document.createElement("div");
                 actionsWrap.className = "nav-actions";
                 themeBtn.parentNode.insertBefore(actionsWrap, themeBtn);
+                actionsWrap.appendChild(modeSelect);
                 actionsWrap.appendChild(printBtn);
                 actionsWrap.appendChild(themeBtn);
             } else {
+                navBarContainer.appendChild(modeSelect);
                 navBarContainer.appendChild(printBtn);
             }
         }
@@ -572,12 +669,54 @@ function initSoalAndMateriPage() {
                 noEl.textContent = `No. ${currentNo}`;
             }
 
+            // Konversi <details class="pembahasan-box"> menjadi tombol .btn-solusi + <div class="pembahasan-box">
+            const detailsSolusi = item.querySelector("details.pembahasan-box");
+            if (detailsSolusi && !item.querySelector(".btn-solusi")) {
+                const summaryEl = detailsSolusi.querySelector("summary");
+                const summaryHTML = summaryEl ? summaryEl.innerHTML.trim() : "Pembahasan:";
+                const contentEl = detailsSolusi.querySelector(".pembahasan-content");
+                const bodyHTML = contentEl ? contentEl.innerHTML : detailsSolusi.innerHTML;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn-solusi";
+                btn.textContent = "LIHAT PEMBAHASAN";
+
+                const divBox = document.createElement("div");
+                divBox.className = "pembahasan-box";
+                if (detailsSolusi.hasAttribute("open")) {
+                    divBox.classList.add("show");
+                }
+
+                const titleDiv = document.createElement("div");
+                titleDiv.className = "pembahasan-title";
+                titleDiv.innerHTML = summaryHTML;
+
+                const isiDiv = document.createElement("div");
+                isiDiv.className = "pembahasan-isi";
+                isiDiv.innerHTML = bodyHTML;
+
+                const closeBtn = document.createElement("button");
+                closeBtn.type = "button";
+                closeBtn.className = "btn-tutup";
+                closeBtn.textContent = "TUTUP";
+
+                divBox.appendChild(titleDiv);
+                divBox.appendChild(isiDiv);
+                divBox.appendChild(closeBtn);
+
+                detailsSolusi.parentNode.insertBefore(btn, detailsSolusi);
+                detailsSolusi.parentNode.replaceChild(divBox, detailsSolusi);
+            }
+
             // Pasang fungsi buka/tutup pembahasan
             const btnBuka = item.querySelector(".btn-solusi");
             const boxSolusi = item.querySelector(".pembahasan-box");
             const btnTutup = item.querySelector(".btn-tutup");
 
             if (btnBuka && boxSolusi) {
+                const openLabel = btnBuka.textContent.trim() || "LIHAT PENYELESAIAN";
+                const closeLabel = openLabel.includes("PEMBAHASAN") ? "SEMBUNYIKAN PEMBAHASAN" : "SEMBUNYIKAN PENYELESAIAN";
                 const isInitiallyShown = boxSolusi.classList.contains("show");
                 btnBuka.setAttribute("aria-expanded", isInitiallyShown ? "true" : "false");
 
@@ -586,7 +725,7 @@ function initSoalAndMateriPage() {
                     boxSolusi.addEventListener("beforematch", () => {
                         boxSolusi.removeAttribute("hidden");
                         boxSolusi.classList.add("show");
-                        btnBuka.textContent = "SEMBUNYIKAN PENYELESAIAN";
+                        btnBuka.textContent = closeLabel;
                         btnBuka.setAttribute("aria-expanded", "true");
                     });
                 }
@@ -596,26 +735,27 @@ function initSoalAndMateriPage() {
                     if (willShow) {
                         boxSolusi.removeAttribute("hidden");
                         boxSolusi.classList.add("show");
-                        btnBuka.textContent = "SEMBUNYIKAN PENYELESAIAN";
+                        btnBuka.textContent = closeLabel;
                         btnBuka.setAttribute("aria-expanded", "true");
                     } else {
                         boxSolusi.classList.remove("show");
                         if ("onbeforematch" in document.body) {
                             boxSolusi.setAttribute("hidden", "until-found");
                         }
-                        btnBuka.textContent = "LIHAT PENYELESAIAN";
+                        btnBuka.textContent = openLabel;
                         btnBuka.setAttribute("aria-expanded", "false");
                     }
                 });
             }
 
             if (btnTutup && boxSolusi && btnBuka) {
+                const openLabel = btnBuka.textContent.trim() || "LIHAT PENYELESAIAN";
                 btnTutup.addEventListener("click", () => {
                     boxSolusi.classList.remove("show");
                     if ("onbeforematch" in document.body) {
                         boxSolusi.setAttribute("hidden", "until-found");
                     }
-                    btnBuka.textContent = "LIHAT PENYELESAIAN";
+                    btnBuka.textContent = openLabel;
                     btnBuka.setAttribute("aria-expanded", "false");
                 });
             }
@@ -1064,6 +1204,9 @@ function initIndexPage() {
 
         // Kategori arsip yang masih kosong hanya ditampilkan di tab "Arsip Soal"
         if (showArsip) html += renderArsipBlock(query, activeTab === "arsip");
+        if (!isSearching && showArsip && (showArtikel || showTopik)) {
+            html += buildAdSlotHTML("indexMid");
+        }
         if (showArtikel) html += renderArtikelBlock(query);
         if (showTopik) html += renderTopicBlock(query, isSearching);
 
@@ -1257,17 +1400,45 @@ function fitEquationsForPrint() {
     }
 }
 
+function prepareArsipDetailsForPrint() {
+    const body = document.body;
+    if (!body || !body.classList.contains("is-arsip-page")) return;
+    if (body.classList.contains("print-soal-only")) return;
+    document.querySelectorAll("details.pembahasan-box").forEach(det => {
+        if (!det.open) {
+            det.dataset.printWasClosed = "1";
+            det.open = true;
+        }
+    });
+}
+
+function restoreArsipDetailsAfterPrint() {
+    document.querySelectorAll("details.pembahasan-box[data-print-was-closed='1']").forEach(det => {
+        det.open = false;
+        delete det.dataset.printWasClosed;
+    });
+}
+
 function initPrintEquationFit() {
     if (window.__kulikmathPrintFitBound) return;
     window.__kulikmathPrintFitBound = true;
 
-    window.addEventListener("beforeprint", fitEquationsForPrint);
-    window.addEventListener("afterprint", restoreEquationsAfterPrint);
+    window.addEventListener("beforeprint", () => {
+        prepareArsipDetailsForPrint();
+        fitEquationsForPrint();
+    });
+    window.addEventListener("afterprint", () => {
+        restoreEquationsAfterPrint();
+        restoreArsipDetailsAfterPrint();
+    });
 
     if (typeof window.matchMedia === "function") {
         const mql = window.matchMedia("print");
         const onPrintChange = e => {
-            if (!e.matches) restoreEquationsAfterPrint();
+            if (!e.matches) {
+                restoreEquationsAfterPrint();
+                restoreArsipDetailsAfterPrint();
+            }
         };
         if (typeof mql.addEventListener === "function") {
             mql.addEventListener("change", onPrintChange);
@@ -1296,10 +1467,127 @@ function preloadKatexFonts() {
     return katexPreloadPromise;
 }
 
+function getSiteRootPrefix() {
+    const scriptEl = document.querySelector('script[src*="scr/script.js"]');
+    if (!scriptEl) return "";
+    const src = scriptEl.getAttribute("src") || "";
+    const idx = src.toLowerCase().indexOf("scr/script.js");
+    return idx >= 0 ? src.slice(0, idx) : "";
+}
+
+function resolveAdAssetPath(path) {
+    if (!path) return "";
+    if (/^(https?:)?\/\//i.test(path) || path.startsWith("/") || path.startsWith("data:")) {
+        return path;
+    }
+    return getSiteRootPrefix() + path.replace(/^\.\//, "");
+}
+
+function buildAdSlotHTML(slotKey) {
+    if (!KONFIGURASI_IKLAN || !KONFIGURASI_IKLAN.aktif) return "";
+    const cfg = KONFIGURASI_IKLAN.slot && KONFIGURASI_IKLAN.slot[slotKey];
+    if (!cfg || !cfg.aktif) return "";
+
+    const hasImage = Boolean(cfg.gambar && cfg.gambar.trim());
+    if (!hasImage && !KONFIGURASI_IKLAN.tampilkanPlaceholder) return "";
+
+    const label = escapeHTML(cfg.label || "Iklan");
+    const ukuran = escapeHTML(cfg.ukuran || "728 × 90");
+    const alt = escapeHTML(cfg.alt || "Banner Iklan");
+    const href = (cfg.tautan || "").trim();
+    const hasLink = href && href !== "#";
+
+    const placeholderHTML = `
+      <div class="ad-placeholder">
+        <span class="ad-placeholder-title">Space Iklan / Partner KulikMath (${ukuran})</span>
+        <span class="ad-placeholder-sub">Slot <code>${escapeHTML(slotKey)}</code> — isi gambar di folder <code>ads/</code> &amp; tautan di <code>scr/script.js</code></span>
+      </div>`;
+
+    let innerHTML = placeholderHTML;
+    if (hasImage) {
+        const desktopSrc = escapeHTML(resolveAdAssetPath(cfg.gambar.trim()));
+        const mobileSrc = cfg.gambarMobile && cfg.gambarMobile.trim()
+            ? escapeHTML(resolveAdAssetPath(cfg.gambarMobile.trim()))
+            : "";
+        const imgTag = mobileSrc
+            ? `<picture><source media="(max-width: 640px)" srcset="${mobileSrc}"><img src="${desktopSrc}" alt="${alt}" loading="lazy" decoding="async" onerror="this.closest('.ad-slot').classList.add('is-broken')"></picture>`
+            : `<img src="${desktopSrc}" alt="${alt}" loading="lazy" decoding="async" onerror="this.closest('.ad-slot').classList.add('is-broken')">`;
+        innerHTML = hasLink
+            ? `<a class="ad-banner-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer sponsored">${imgTag}</a>`
+            : `<div class="ad-banner-link">${imgTag}</div>`;
+    } else if (hasLink) {
+        innerHTML = `<a class="ad-banner-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer sponsored">${placeholderHTML}</a>`;
+    }
+
+    return `
+      <aside class="ad-slot" data-ad-slot="${escapeHTML(slotKey)}" aria-label="${label}">
+        <div class="ad-label">${label}</div>
+        ${innerHTML}
+      </aside>`;
+}
+
+function createAdSlotElement(slotKey) {
+    const html = buildAdSlotHTML(slotKey);
+    if (!html) return null;
+    const wrap = document.createElement("div");
+    wrap.innerHTML = html.trim();
+    return wrap.firstElementChild;
+}
+
+function initAdBanners() {
+    if (!KONFIGURASI_IKLAN || !KONFIGURASI_IKLAN.aktif) return;
+    const main = document.querySelector("main.container");
+    if (!main) return;
+
+    const isIndex = Boolean(document.getElementById("topic-list-container"));
+    if (isIndex) {
+        const searchInput = document.getElementById("search-input");
+        if (searchInput && !main.querySelector('[data-ad-slot="indexTop"]')) {
+            const topEl = createAdSlotElement("indexTop");
+            if (topEl) searchInput.parentNode.insertBefore(topEl, searchInput);
+        }
+        if (!main.querySelector('[data-ad-slot="indexBottom"]')) {
+            const botEl = createAdSlotElement("indexBottom");
+            if (botEl) main.appendChild(botEl);
+        }
+        return;
+    }
+
+    // Halaman Soal, Arsip, Materi, dan Artikel
+    const pageHeader = main.querySelector(".page-header");
+    if (pageHeader && !main.querySelector('[data-ad-slot="pageTop"]')) {
+        const topEl = createAdSlotElement("pageTop");
+        if (topEl) pageHeader.insertAdjacentElement("afterend", topEl);
+    }
+
+    const soalItems = main.querySelectorAll(".soal-item");
+    if (soalItems.length >= 6 && !main.querySelector('[data-ad-slot="pageMid"]')) {
+        const midIdx = Math.floor(soalItems.length / 2) - 1;
+        const midEl = createAdSlotElement("pageMid");
+        if (midEl && soalItems[midIdx]) {
+            soalItems[midIdx].insertAdjacentElement("afterend", midEl);
+        }
+    }
+
+    if (!main.querySelector('[data-ad-slot="pageBottom"]')) {
+        const botEl = createAdSlotElement("pageBottom");
+        if (botEl) {
+            const pagBottom = main.querySelectorAll(".pagination-wrapper");
+            const lastPag = pagBottom.length > 1 ? pagBottom[pagBottom.length - 1] : null;
+            if (lastPag) {
+                lastPag.parentNode.insertBefore(botEl, lastPag);
+            } else {
+                main.appendChild(botEl);
+            }
+        }
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initIndexPage();
     initSoalAndMateriPage();
+    initAdBanners();
     initPrintEquationFit();
 
     if (typeof renderMathInElement === "function") {

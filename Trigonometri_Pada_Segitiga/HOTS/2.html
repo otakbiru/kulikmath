@@ -211,6 +211,28 @@
 
         <!-- Pagination Bawah (Otomatis) -->
         <div class="pagination-wrapper"></div>
+
+
+        <!-- SOAL 18 -->
+        <article class="soal-item" id="18">
+            <div class="soal-header">
+                <div class="soal-no">No. 18</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Oktober 2015.html#A12">KTOM Oktober 2015 (Bagian A No. 12)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Misalkan $E$ adalah sebuah titik di dalam sebuah belah ketupat $ABCD$ demikian sehingga $AE = EB$, $\angle EAB = 12^\circ$, dan $\angle DAE = 72^\circ$. Tentukanlah besar $\angle CDE$ dalam derajat.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $66^\circ$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1510-12" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Sudut $\angle DAB = 72^\circ + 12^\circ = 84^\circ$, sehingga $\angle ADC = 180^\circ - 84^\circ = 96^\circ$. Karena $AE = EB$ dan $\angle EAB = 12^\circ$, pada $\triangle EAB$ berlaku $\frac{AE}{AB} = \frac{1}{2\cos 12^\circ}$.</p>
+                    <p>Misalkan $\angle ADE = x$ pada $\triangle DAE$, sehingga $\angle AED = 108^\circ - x$. Karena $AD = AB$, Aturan Sinus pada $\triangle DAE$ memberi:
+                    $$\frac{\sin x}{\sin(108^\circ - x)} = \frac{AE}{AD} = \frac{1}{2\cos 12^\circ} = \frac{\sin 30^\circ}{\sin 78^\circ}.$$
+                    Karena fungsi $\frac{\sin x}{\sin(108^\circ - x)}$ monoton naik tegas pada $(0^\circ, 108^\circ)$, solusi tunggalnya adalah $x = 30^\circ$. Jadi $\angle CDE = 96^\circ - 30^\circ = \mathbf{66^\circ}$.</p>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script>
@@ -337,6 +359,42 @@
 
 
 
+
+
+    <!-- GeoSVG Rendering -->
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") {
+                    setTimeout(renderDiagrams, 100);
+                    return;
+                }
+
+                const c12 = document.getElementById("geo-ktom1510-12");
+                if (c12 && !c12.querySelector("svg")) {
+                    const g12 = new GeoSVG(c12, { width: 215, height: 170 });
+                    const s = 92;
+                    const A = { x: 42, y: 138 }, B = { x: 42 + s, y: 138 };
+                    const rad = (deg) => (deg * Math.PI) / 180;
+                    const D = { x: A.x + s * Math.cos(rad(84)), y: A.y - s * Math.sin(rad(84)) };
+                    const C = { x: D.x + s, y: D.y };
+                    const lenAE = s / (2 * Math.cos(rad(12)));
+                    const E = { x: A.x + lenAE * Math.cos(rad(12)), y: A.y - lenAE * Math.sin(rad(12)) };
+                    g12.buatPoligon([A, B, C, D], { stroke: "var(--text-main)", strokeWidth: 1.5, fill: "none" });
+                    g12.buatSegmen(A, E, { stroke: "#0d9488", strokeWidth: 1.3 });
+                    g12.buatSegmen(B, E, { stroke: "#0d9488", strokeWidth: 1.3 });
+                    g12.buatSegmen(D, E, { stroke: "#dc2626", strokeWidth: 1.4 });
+                    g12.buatTitik(A, { label: "A", labelPosition: "bottom-left", size: 2.1, color: "var(--text-main)" });
+                    g12.buatTitik(B, { label: "B", labelPosition: "bottom-right", size: 2.1, color: "var(--text-main)" });
+                    g12.buatTitik(C, { label: "C", labelPosition: "top-right", size: 2.1, color: "var(--text-main)" });
+                    g12.buatTitik(D, { label: "D", labelPosition: "top-left", size: 2.1, color: "var(--text-main)" });
+                    g12.buatTitik(E, { label: "E", labelPosition: "right", size: 2.2, color: "#dc2626" });
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
 
     <script src="../../scr/script.js"></script>
 </body>

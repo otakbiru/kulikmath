@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permutasi dan Kombinasi - Soal HOTS (Bagian 9)</title>
+
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+    <!-- GeoSVG.js -->
+    <script src="../../scr/GeoSVG.js"
+        onerror="this.onerror=null; var s = document.createElement('script'); s.src='https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js'; document.head.appendChild(s);">
+    </script>
+
+    <!-- Style Blog -->
+    <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="home-btn">🏠 HOME</a>
+            <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Header Topik -->
+        <div class="page-header">
+            <p class="intro-text">
+                Berikut adalah latihan soal <span id="auto-level" class="level-highlight">...</span> untuk topik
+                <span class="topic-highlight">Permutasi dan Kombinasi</span>. Klik tombol penyelesaian untuk melihat pembahasan langkah demi langkah.
+            </p>
+            <div id="level-nav" class="level-nav"></div>
+        </div>
+
+        <!-- Pagination Atas (Otomatis) -->
+        <div class="pagination-wrapper"></div>
+
+
+
+        <!-- SOAL 81 -->
+        <article class="soal-item" id="81">
+            <div class="soal-header">
+                <div class="soal-no">No. 81</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Agustus 2015.html#A12">KTOM Agustus 2015 (Bagian A No. 12)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Tentukanlah banyaknya permutasi $(a_1, a_2, \dots, a_{10})$ dari $1, 2, \dots, 10$ yang memenuhi
+                $$|a_1 - 1| + |a_2 - 2| + \dots + |a_{10} - 10| = 4.$$</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $52$)</summary>
+                <div class="pembahasan-content">
+                    <p>Karena $\sum (a_i - i) = 0$, jumlah pergeseran ke kanan sama dengan ke kiri, masing-masing $2$. Struktur siklus non-trivial yang mungkin pada $\{1, \dots, 10\}$ adalah:</p>
+                    <ul>
+                        <li><strong>Dua transposisi berdekatan yang saling lepas</strong> $(i, i+1)(j, j+1)$ dengan $j \ge i + 2$: memilih $2$ pasangan tak bersebelahan dari $9$ pasangan berdekatan memberi $\binom{8}{2} = 28$ cara.</li>
+                        <li><strong>Satu transposisi berjarak $2$</strong> $(i, i + 2)$: untuk $1 \le i \le 8$ ada $8$ cara.</li>
+                        <li><strong>Satu siklus-$3$ pada tiga elemen berurutan</strong> $\{i, i+1, i+2\}$: untuk tiap $1 \le i \le 8$ terdapat $2$ arah siklus, memberi $8 \times 2 = 16$ cara.</li>
+                    </ul>
+                    <p>Total permutasi yang memenuhi adalah $28 + 8 + 16 = \mathbf{52}$.</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 82 -->
+        <article class="soal-item" id="82">
+            <div class="soal-header">
+                <div class="soal-no">No. 82</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Juli 2015.html#A15">KTOM Juli 2015 (Bagian A No. 15)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Sebuah turnamen tenis diikuti $6$ pemain sehingga setiap pemain berhadapan satu sama lain tepat sekali (pasti ada yang menang dan kalah). Misalkan $N$ adalah banyaknya kemungkinan hasil semua pertandingan sehingga tidak ada pemain yang tidak terkalahkan. Tentukan tiga digit terakhir dari $N$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $624$)</summary>
+                <div class="pembahasan-content">
+                    <p>Terdapat $\binom{6}{2} = 15$ pertandingan sehingga total hasil tanpa syarat adalah $2^{15} = 32\,768$. Paling banyak ada $1$ pemain yang menang semua $5$ pertandingannya ($6$ pilihan pemain, $\binom{5}{2} = 10$ pertandingan sisanya bebas dalam $2^{10} = 1024$ cara). Jadi:
+                    $$N = 2^{15} - 6 \cdot 2^{10} = 32\,768 - 6\,144 = 26\,624.$$
+                    Tiga digit terakhir dari $N$ adalah $\mathbf{624}$.</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 83 -->
+        <article class="soal-item" id="83">
+            <div class="soal-header">
+                <div class="soal-no">No. 83</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM September 2015.html#A15">KTOM September 2015 (Bagian B No. 1)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Pada papan catur berukuran $8 \times 8$, beberapa buah gajah akan diletakkan sehingga tidak ada dua gajah yang saling menyerang (berada pada diagonal yang sama). Paling banyak, berapa gajahkah yang dapat diletakkan?</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $14$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1509-15" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Terdapat $15$ diagonal miring ke kanan atas ($r + c = 2, 3, \dots, 16$). Dua diagonal terpendek $r + c = 2$ (petak $(1, 1)$) dan $r + c = 16$ (petak $(8, 8)$) terletak pada diagonal utama $r - c = 0$ yang sama, sehingga paling banyak satu di antara keduanya dapat diisi. Dengan demikian, jumlah gajah maksimal adalah $15 - 1 = 14$.</p>
+                    <p>Nilai $14$ dapat dicapai dengan meletakkan $8$ gajah pada baris pertama $(1, 1), (1, 2), \dots, (1, 8)$ dan $6$ gajah pada baris terakhir $(8, 2), (8, 3), \dots, (8, 7)$.</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 84 -->
+        <article class="soal-item" id="84">
+            <div class="soal-header">
+                <div class="soal-no">No. 84</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Oktober 2015.html#A3">KTOM Oktober 2015 (Bagian A No. 3)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Tentukan banyaknya cara mengacak huruf-huruf <code>K, K, T, T, O, O</code> sedemikian rupa sehingga huruf-huruf <code>K</code>, <code>T</code>, dan <code>O</code> tidak terletak bersebelahan dalam urutan tersebut.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $30$)</summary>
+                <div class="pembahasan-content">
+                    <p>Gunakan Prinsip Inklusi–Eksklusi pada larangan masing-masing pasangan huruf kembar bersebelahan (<code>KK</code>, <code>TT</code>, atau <code>OO</code>):</p>
+                    <ul>
+                        <li>Total susunan tanpa syarat: $\frac{6!}{2!2!2!} = 90$.</li>
+                        <li>Minimal $1$ pasang kembar bersebelahan: $\binom{3}{1}\frac{5!}{2!2!} = 3 \times 30 = 90$.</li>
+                        <li>Minimal $2$ pasang kembar bersebelahan: $\binom{3}{2}\frac{4!}{2!} = 3 \times 12 = 36$.</li>
+                        <li>Ketiga pasang kembar bersebelahan: $3! = 6$.</li>
+                    </ul>
+                    <p>Banyak susunan yang memenuhi adalah $90 - 90 + 36 - 6 = \mathbf{30}$.</p>
+                </div>
+            </details>
+        </article>
+    </main>
+
+
+    <!-- GeoSVG Rendering -->
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") {
+                    setTimeout(renderDiagrams, 100);
+                    return;
+                }
+
+                const c15 = document.getElementById("geo-ktom1509-15");
+                if (c15 && !c15.querySelector("svg")) {
+                    const g15 = new GeoSVG(c15, { width: 184, height: 184 });
+                    const n = 8, cell = 18, x0 = 20, y0 = 20;
+                    for (let i = 0; i <= n; i++) {
+                        g15.buatSegmen({ x: x0, y: y0 + i * cell }, { x: x0 + n * cell, y: y0 + i * cell }, { stroke: "#94a3b8", strokeWidth: 0.9 });
+                        g15.buatSegmen({ x: x0 + i * cell, y: y0 }, { x: x0 + i * cell, y: y0 + n * cell }, { stroke: "#94a3b8", strokeWidth: 0.9 });
+                    }
+                    for (let c = 0; c < 8; c++) {
+                        g15.buatTitik({ x: x0 + (c + 0.5) * cell, y: y0 + 0.5 * cell }, { size: 3.4, color: "#dc2626" });
+                    }
+                    for (let c = 1; c <= 6; c++) {
+                        g15.buatTitik({ x: x0 + (c + 0.5) * cell, y: y0 + 7.5 * cell }, { size: 3.4, color: "#0d9488" });
+                    }
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
+
+    <script src="../../scr/script.js"></script>
+</body>
+
+</html>

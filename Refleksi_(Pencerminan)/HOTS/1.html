@@ -277,7 +277,62 @@ Sehingga diperoleh persamaan garis bayangan akhir $3x + 2y + 14 = 0$.
 
         <!-- Pagination Bawah (Otomatis) -->
         <div class="pagination-wrapper"></div>
+
+
+        <!-- SOAL 3 -->
+        <article class="soal-item" id="3">
+            <div class="soal-header">
+                <div class="soal-no">No. 3</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Juli 2015.html#A13">KTOM Juli 2015 (Bagian A No. 13)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan titik $P(-2, r)$ dan $R(4, 4)$ pada bidang-$xy$ dengan $r$ suatu bilangan real positif. Jika titik $Q$ terletak pada sumbu-$x$, nilai terkecil yang mungkin untuk $|PQ| + |QR|$ adalah $10$. Tentukan hasil jumlah semua nilai $r$ yang mungkin.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $4$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1507-13" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Cerminkan $R(4, 4)$ terhadap sumbu-$x$ menjadi $R'(4, -4)$. Karena $P$ dan $R$ berada di atas sumbu-$x$ ($r > 0$), nilai minimum $|PQ| + |QR| = |PQ| + |QR'|$ adalah jarak lurus $PR'$:
+                    $$\sqrt{(4 - (-2))^2 + (-4 - r)^2} = 10 \implies 36 + (r + 4)^2 = 100 \implies (r + 4)^2 = 64.$$
+                    Karena $r > 0$, haruslah $r + 4 = 8 \implies r = \mathbf{4}$.</p>
+                </div>
+            </details>
+        </article>
     </main>
+
+
+    <!-- GeoSVG Rendering -->
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") {
+                    setTimeout(renderDiagrams, 100);
+                    return;
+                }
+
+                const c13 = document.getElementById("geo-ktom1507-13");
+                if (c13 && !c13.querySelector("svg")) {
+                    const g13 = new GeoSVG(c13, { width: 205, height: 165 });
+                    const sc = 16, ox = 72, oy = 82;
+                    const P = { x: ox - 2 * sc, y: oy - 4 * sc };
+                    const R = { x: ox + 4 * sc, y: oy - 4 * sc };
+                    const Rp = { x: ox + 4 * sc, y: oy + 4 * sc };
+                    const Q = { x: ox + 1 * sc, y: oy };
+                    g13.buatSegmen({ x: 18, y: oy }, { x: 190, y: oy }, { stroke: "#94a3b8", strokeWidth: 1.1 });
+                    g13.buatSegmen({ x: ox, y: 12 }, { x: ox, y: 154 }, { stroke: "#94a3b8", strokeWidth: 1.1 });
+                    g13.buatSegmen(P, Q, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g13.buatSegmen(Q, R, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g13.buatSegmen(Q, Rp, { stroke: "#0d9488", strokeWidth: 1.2, dashArray: "3,2" });
+                    g13.buatTitik(P, { label: "P(-2,r)", labelPosition: "top-left", size: 2.2, color: "#dc2626" });
+                    g13.buatTitik(R, { label: "R(4,4)", labelPosition: "top-right", size: 2.2, color: "#dc2626" });
+                    g13.buatTitik(Rp, { label: "R'(4,-4)", labelPosition: "bottom-right", size: 2.1, color: "#0d9488" });
+                    g13.buatTitik(Q, { label: "Q", labelPosition: "bottom-left", size: 2.2, color: "#dc2626" });
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
 
     <script src="../../scr/script.js"></script>
     <script>

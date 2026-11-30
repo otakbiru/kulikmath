@@ -169,6 +169,28 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 16 -->
+        <article class="soal-item" id="16">
+            <div class="soal-header">
+                <div class="soal-no">No. 16</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Agustus 2015.html#A11">KTOM Agustus 2015 (Bagian A No. 11)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Misalkan $ABCD$ merupakan trapesium demikian sehingga $A, B, C, D$ terletak pada sebuah lingkaran yang pusatnya di $O$ dan sisi $AB$ sejajar sisi $CD$. Diagonal $AC$ dan $BD$ berpotongan di titik $M$ dan $\angle AMD = 60^\circ$. Diketahui $MO = 10$. Jika selisih panjang $AB$ dan $CD$ dapat ditulis dalam bentuk $m\sqrt{n}$ di mana $m, n$ adalah bilangan asli dan $n$ tidak habis dibagi oleh kuadrat suatu bilangan prima, hitunglah nilai $m + n$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $13$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1508-11" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Letakkan $M$ di titik asal $(0, 0)$ dan sumbu simetri trapesium sama kaki $ABCD$ pada sumbu-$y$, sehingga $O = (0, d)$ dengan $|d| = 10$ (tanpa mengurangi keumuman $d = 10$). Karena $\angle AMD = 60^\circ$, diagonal $AC$ dan $BD$ membentuk sudut $30^\circ$ terhadap arah horizontal ($AB$ dan $CD$).</p>
+                    <p>Maka dapat ditulis $A = (-u\sqrt{3}, u)$, $B = (u\sqrt{3}, u)$ dan $C = (v\sqrt{3}, -v)$, $D = (-v\sqrt{3}, -v)$ untuk $u, v > 0$. Karena $A$ dan $C$ terletak pada lingkaran berpusat $O(0, 10)$ berjari-jari $R$:
+                    $$3u^2 + (u - 10)^2 = R^2 \quad \text{dan} \quad 3v^2 + (v + 10)^2 = R^2.$$
+                    Kurangkan keduanya: $4(u^2 - v^2) - 20(u + v) = 0 \implies u - v = 5$. Jadi $|AB - CD| = 2(u - v)\sqrt{3} = 10\sqrt{3}$, sehingga $m = 10$, $n = 3$, dan $m + n = \mathbf{13}$.</p>
+                </div>
+            </details>
+        </article>
     </main>
 
     <!-- GeoSVG Rendering -->
@@ -272,6 +294,35 @@
                     g3.buatTitik(C, { label: "C", labelPosition: "bottom-right", size: 2.3, color: "var(--text-main)" });
                     g3.buatTitik(D, { label: "D", labelPosition: "bottom-left", size: 2.3, color: "var(--text-main)" });
                     g3.buatTitik(E, { label: "E", labelPosition: "left", size: 2.4, color: "#dc2626" });
+                }
+            
+                const c11 = document.getElementById("geo-ktom1508-11");
+                if (c11 && !c11.querySelector("svg")) {
+                    const g11 = new GeoSVG(c11, { width: 205, height: 190 });
+                    const O = { x: 102.5, y: 100 }, R = 68;
+                    const M = { x: 102.5, y: 74 };
+                    // Horizontal chords AB (bottom) and CD (top) through M at 30 deg slope
+                    const hitLine = (sgn) => {
+                        const dx = Math.sqrt(3) / 2, dy = sgn * 0.5;
+                        const b = 2 * ((M.x - O.x) * dx + (M.y - O.y) * dy);
+                        const c = (M.x - O.x) * (M.x - O.x) + (M.y - O.y) * (M.y - O.y) - R * R;
+                        const disc = Math.sqrt(b * b - 4 * c);
+                        const t1 = (-b + disc) / 2, t2 = (-b - disc) / 2;
+                        return [{ x: M.x + t1 * dx, y: M.y + t1 * dy }, { x: M.x + t2 * dx, y: M.y + t2 * dy }];
+                    };
+                    const [C, A] = hitLine(-1); // yA > yM, yC < yM
+                    const [B, D] = hitLine(1);
+                    g11.buatLingkaran(O, R, { stroke: "#94a3b8", strokeWidth: 1.1, fill: "none" });
+                    g11.buatPoligon([A, B, C, D], { stroke: "var(--text-main)", strokeWidth: 1.5, fill: "rgba(13,148,136,0.06)" });
+                    g11.buatSegmen(A, C, { stroke: "#0d9488", strokeWidth: 1.2 });
+                    g11.buatSegmen(B, D, { stroke: "#0d9488", strokeWidth: 1.2 });
+                    g11.buatSegmen(M, O, { stroke: "#dc2626", strokeWidth: 1.4 });
+                    g11.buatTitik(A, { label: "A", labelPosition: "bottom-left", size: 2.1, color: "var(--text-main)" });
+                    g11.buatTitik(B, { label: "B", labelPosition: "bottom-right", size: 2.1, color: "var(--text-main)" });
+                    g11.buatTitik(C, { label: "C", labelPosition: "top-right", size: 2.1, color: "var(--text-main)" });
+                    g11.buatTitik(D, { label: "D", labelPosition: "top-left", size: 2.1, color: "var(--text-main)" });
+                    g11.buatTitik(M, { label: "M", labelPosition: "top-center", size: 2.2, color: "#dc2626" });
+                    g11.buatTitik(O, { label: "O", labelPosition: "bottom-center", size: 2.2, color: "#dc2626" });
                 }
             }
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);

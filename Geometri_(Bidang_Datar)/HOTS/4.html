@@ -277,6 +277,33 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 40 -->
+        <article class="soal-item" id="40">
+            <div class="soal-header">
+                <div class="soal-no">No. 40</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Juni 2015.html#A22">KTOM Juni 2015 (Bagian B No. 1)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan segiempat $PQRS$ sedemikian sehingga $\triangle PSR$ siku-siku dengan $\angle PSR = 90^\circ$ dan $\triangle PRQ$ siku-siku dengan $\angle PRQ = 90^\circ$. Diketahui $|PS| = 12$, $|SR| = 9$, dan $|PQ| = 25$.<br>
+                1. Tentukan luas segiempat $PQRS$.<br>
+                2. Tentukan panjang diagonal $|QS|$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $204$ dan $\sqrt{769}$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1506-22" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Pada $\triangle PSR$ siku-siku di $S$, Teorema Pythagoras memberi $|PR| = \sqrt{12^2 + 9^2} = 15$. Pada $\triangle PRQ$ siku-siku di $R$, diperoleh $|RQ| = \sqrt{25^2 - 15^2} = 20$.</p>
+                    <p><strong>1. Luas $PQRS$:</strong><br>
+                    $$[PQRS] = [PSR] + [PRQ] = \frac{1}{2}(12)(9) + \frac{1}{2}(15)(20) = 54 + 150 = \mathbf{204}.$$</p>
+                    <p><strong>2. Panjang diagonal $|QS|$:</strong><br>
+                    Pada segiempat konveks $PQRS$, $\angle SRQ = 90^\circ + \angle PRS$, sehingga $\cos \angle SRQ = -\sin \angle PRS = -\frac{12}{15} = -\frac{4}{5}$. Dengan Aturan Cosinus pada $\triangle QRS$:
+                    $$QS^2 = SR^2 + RQ^2 - 2\cdot SR \cdot RQ \cos \angle SRQ = 9^2 + 20^2 - 2(9)(20)\left(-\frac{4}{5}\right) = 81 + 400 + 288 = 769.$$
+                    Jadi $|QS| = \mathbf{\sqrt{769}}$.</p>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script>
@@ -535,6 +562,20 @@
                     g4.buatTitik(A, { label: "A", labelPosition: "left", size: 2.2, color: "var(--text-main)" });
                     g4.buatTitik(B, { label: "B", labelPosition: "bottom-right", size: 2.2, color: "#0d9488" });
                     g4.buatTitik(C, { label: "C", labelPosition: "top-center", size: 2.2, color: "#dc2626" });
+                }
+            
+                const c22 = document.getElementById("geo-ktom1506-22");
+                if (c22 && !c22.querySelector("svg")) {
+                    const g22 = new GeoSVG(c22, { width: 225, height: 150 });
+                    // S=(35,120), R=(89,120) [9*6=54], P=(35,48) [12*6=72], Q=(185,48) [25*6=150]
+                    const S = { x: 35, y: 120 }, R = { x: 89, y: 120 }, P = { x: 35, y: 48 }, Q = { x: 185, y: 48 };
+                    g22.buatPoligon([P, Q, R, S], { stroke: "var(--text-main)", strokeWidth: 1.5, fill: "rgba(13,148,136,0.08)" });
+                    g22.buatSegmen(P, R, { stroke: "#0d9488", strokeWidth: 1.2, dashArray: "3,2" });
+                    g22.buatSegmen(Q, S, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g22.buatTitik(P, { label: "P", labelPosition: "top-left", size: 2.2, color: "var(--text-main)" });
+                    g22.buatTitik(Q, { label: "Q", labelPosition: "top-right", size: 2.2, color: "var(--text-main)" });
+                    g22.buatTitik(R, { label: "R", labelPosition: "bottom-right", size: 2.2, color: "var(--text-main)" });
+                    g22.buatTitik(S, { label: "S", labelPosition: "bottom-left", size: 2.2, color: "var(--text-main)" });
                 }
             }
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);

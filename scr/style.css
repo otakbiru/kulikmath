@@ -113,6 +113,12 @@ body {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.print-mode-select {
+    font-family: inherit;
+    max-width: 170px;
 }
 
 .btn-print {
@@ -293,7 +299,7 @@ body {
     overflow-x: auto;
 }
 
-.pembahasan-box:not(.show):not([hidden="until-found"]) {
+.pembahasan-box:not(details):not(.show):not([hidden="until-found"]) {
     display: none;
 }
 
@@ -1361,13 +1367,17 @@ body.print-measure-mode .soal-item {
     border: 1px solid #cbd5e1 !important;
 }
 
-body.print-measure-mode.is-arsip-page .pembahasan-box {
+body.print-measure-mode.is-arsip-page:not(.print-soal-only) .pembahasan-box {
     content-visibility: visible !important;
     display: block !important;
     margin-top: 1.25rem !important;
     border-width: 1px !important;
     animation: none !important;
     padding: 0.9rem 1.1rem !important;
+}
+
+body.print-measure-mode.is-arsip-page.print-soal-only .pembahasan-box {
+    display: none !important;
 }
 
 body.print-measure-mode .soal-teks,
@@ -1384,6 +1394,91 @@ body.print-measure-mode .katex {
 body.print-measure-mode .katex-display {
     max-width: 100%;
     margin: 0.6em 0 !important;
+}
+
+/* ==========================================================================
+   SLOT BANNER IKLAN / SPONSOR
+   ========================================================================== */
+.ad-slot {
+    margin: 1.25rem auto;
+    width: 100%;
+    max-width: 728px;
+    text-align: center;
+}
+
+.ad-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.ad-banner-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ad-slot img {
+    display: block;
+    width: 100%;
+    max-width: 728px;
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.ad-slot.is-broken img {
+    display: none;
+}
+
+.ad-placeholder {
+    min-height: 90px;
+    padding: 0.85rem 1rem;
+    border: 1.5px dashed var(--teal-light);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.ad-banner-link:hover .ad-placeholder {
+    border-color: var(--teal-primary);
+}
+
+.ad-placeholder-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.ad-placeholder-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.ad-placeholder-sub code {
+    font-size: 0.74rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+    .ad-placeholder {
+        min-height: 76px;
+        padding: 0.7rem 0.75rem;
+    }
 }
 
 /* ==========================================================================
@@ -1446,10 +1541,11 @@ body.print-measure-mode .katex-display {
         padding: 0 !important;
     }
 
-    /* Sembunyikan navigasi atas, daftar paket, pagination, serta tombol solusi & tutup */
+    /* Sembunyikan navigasi atas, daftar paket, pagination, iklan, serta tombol solusi & tutup */
     .navbar,
     .level-nav,
     .pagination-wrapper,
+    .ad-slot,
     .btn-solusi,
     .btn-tutup,
     .btn-print {
@@ -1507,8 +1603,8 @@ body.print-measure-mode .katex-display {
         margin-bottom: 1rem !important;
     }
 
-    /* Tampilkan semua kotak pembahasan pada halaman Arsip Soal saat dicetak */
-    body.is-arsip-page .pembahasan-box {
+    /* Tampilkan atau sembunyikan kotak pembahasan pada halaman Arsip Soal saat dicetak */
+    body.is-arsip-page:not(.print-soal-only) .pembahasan-box {
         content-visibility: visible !important;
         display: block !important;
         animation: none !important;
@@ -1516,6 +1612,10 @@ body.print-measure-mode .katex-display {
         border: 1px solid #cbd5e1 !important;
         margin-top: 0.9rem !important;
         padding: 0.9rem 1.1rem !important;
+    }
+
+    body.is-arsip-page.print-soal-only .pembahasan-box {
+        display: none !important;
     }
 
     .soal-teks,

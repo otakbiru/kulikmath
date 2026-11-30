@@ -458,6 +458,28 @@
                 <button class="btn-tutup">TUTUP</button>
             </div>
         </article>
+
+
+        <!-- SOAL 8 -->
+        <article class="soal-item" id="8">
+            <div class="soal-header">
+                <div class="soal-no">No. 8</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Juni 2015.html#A10">KTOM Juni 2015 (Bagian A No. 10)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan jajar genjang $ABCD$ yang luasnya $4$ satuan. Misalkan $E$ titik tengah $CD$ dan $F$ titik tengah $AB$. Garis $AE$ memotong garis $DF$ di $K$. Garis $AC$ memotong garis $DF$ dan $BE$ berturut-turut di $L$ dan $M$. Hitunglah luas $EKLM$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $\frac{1}{2}$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1506-10" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Karena $F$ tengah $AB$ dan $E$ tengah $CD$, $AFED$ dan $AECF$ berjajar: $[ACD] = \frac{1}{2}[ABCD] = 2$, dan karena $E$ titik tengah $CD$, $[ACE] = \frac{1}{2}[ACD] = 1$.</p>
+                    <p>Selanjutnya $\triangle AFL \sim \triangle CDL$ dengan $\frac{AL}{LC} = \frac{AF}{CD} = \frac{1}{2} \implies AL = \frac{1}{3}AC$. Secara simetris, $\triangle CBM \sim \triangle EAM$ bukan — $\triangle AEM \sim \triangle CBM$ dengan $\frac{CM}{MA} = \frac{EC}{AB} = \frac{1}{2} \implies MC = \frac{1}{3}AC$.</p>
+                    <p>Karena $AFED$ adalah jajar genjang, $K$ adalah titik tengah $AE$, sehingga $[AKL] = \frac{1}{2}[AEL] = \frac{1}{2} \cdot \frac{1}{3}[ACE] = \frac{1}{6}$. Sementara itu $[EMC] = \frac{1}{3}[ACE] = \frac{1}{3}$. Oleh karena itu:
+                    $$[EKLM] = [ACE] - [AKL] - [EMC] = 1 - \frac{1}{6} - \frac{1}{3} = \mathbf{\frac{1}{2}}.$$</p>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script>
@@ -598,6 +620,32 @@
                     g19.buatTitik(C, { label: "C", labelPosition: "bottom-center", size: 2.5, color: "var(--text-main)" });
                     g19.buatTitik(D, { label: "D", labelPosition: "right", size: 2.5, color: "var(--text-main)" });
                     g19.buatTitik(E, { label: "E", labelPosition: "bottom-right", size: 2.5, color: "#dc2626" });
+                }
+            
+                const c10 = document.getElementById("geo-ktom1506-10");
+                if (c10 && !c10.querySelector("svg")) {
+                    const g10 = new GeoSVG(c10, { width: 225, height: 150 });
+                    const A = { x: 28, y: 125 }, B = { x: 158, y: 125 }, D = { x: 64, y: 28 }, C = { x: 194, y: 28 };
+                    const E = { x: (C.x + D.x) / 2, y: (C.y + D.y) / 2 };
+                    const F = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+                    const K = { x: (A.x + E.x) / 2, y: (A.y + E.y) / 2 };
+                    const L = { x: A.x + (1 / 3) * (C.x - A.x), y: A.y + (1 / 3) * (C.y - A.y) };
+                    const M = { x: A.x + (2 / 3) * (C.x - A.x), y: A.y + (2 / 3) * (C.y - A.y) };
+                    g10.buatPoligon([A, B, C, D], { stroke: "var(--text-main)", strokeWidth: 1.4, fill: "none" });
+                    g10.buatPoligon([E, K, L, M], { stroke: "#dc2626", strokeWidth: 1.4, fill: "rgba(220,38,38,0.16)" });
+                    g10.buatSegmen(A, E, { stroke: "#0d9488", strokeWidth: 1.1 });
+                    g10.buatSegmen(D, F, { stroke: "#0d9488", strokeWidth: 1.1 });
+                    g10.buatSegmen(B, E, { stroke: "#0d9488", strokeWidth: 1.1 });
+                    g10.buatSegmen(A, C, { stroke: "#64748b", strokeWidth: 1.1, dashArray: "3,2" });
+                    g10.buatTitik(A, { label: "A", labelPosition: "bottom-left", size: 2.1, color: "var(--text-main)" });
+                    g10.buatTitik(B, { label: "B", labelPosition: "bottom-right", size: 2.1, color: "var(--text-main)" });
+                    g10.buatTitik(C, { label: "C", labelPosition: "top-right", size: 2.1, color: "var(--text-main)" });
+                    g10.buatTitik(D, { label: "D", labelPosition: "top-left", size: 2.1, color: "var(--text-main)" });
+                    g10.buatTitik(E, { label: "E", labelPosition: "top-center", size: 2.1, color: "#dc2626" });
+                    g10.buatTitik(F, { label: "F", labelPosition: "bottom-center", size: 2.1, color: "#0d9488" });
+                    g10.buatTitik(K, { label: "K", labelPosition: "left", size: 2.0, color: "#dc2626" });
+                    g10.buatTitik(L, { label: "L", labelPosition: "bottom-right", size: 2.0, color: "#dc2626" });
+                    g10.buatTitik(M, { label: "M", labelPosition: "right", size: 2.0, color: "#dc2626" });
                 }
             }
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);

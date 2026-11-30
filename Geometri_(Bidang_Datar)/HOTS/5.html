@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometri (Bidang Datar) - Soal HOTS (Bagian 5)</title>
+
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+    <!-- GeoSVG.js -->
+    <script src="../../scr/GeoSVG.js"
+        onerror="this.onerror=null; var s = document.createElement('script'); s.src='https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js'; document.head.appendChild(s);">
+    </script>
+
+    <!-- Style Blog -->
+    <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="home-btn">🏠 HOME</a>
+            <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <p class="intro-text">
+                Berikut adalah soal tingkat <span id="auto-level" class="level-highlight">...</span>
+                materi <span class="topic-highlight">Geometri (Bidang Datar)</span>
+            </p>
+            <div id="level-nav" class="level-nav"></div>
+        </div>
+
+        <div class="pagination-wrapper" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
+
+
+
+        <!-- SOAL 41 -->
+        <article class="soal-item" id="41">
+            <div class="soal-header">
+                <div class="soal-no">No. 41</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM September 2015.html#A5">KTOM September 2015 (Bagian A No. 5)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diketahui terdapat sebanyak $n$ garis pada bidang di mana setiap garis memotong tepat $20$ garis lainnya. Tentukan hasil jumlah semua kemungkinan nilai $n$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $162$)</summary>
+                <div class="pembahasan-content">
+                    <p>Kelompokkan $n$ garis menurut arah sejajarnya. Jika ada $k$ kelompok garis sejajar, setiap garis pada suatu kelompok memotong semua garis di kelompok lain; karena tiap garis memotong tepat $20$ garis lainnya, setiap kelompok harus memiliki ukuran yang sama, sebut $m = n - 20 \ge 1$.</p>
+                    <p>Maka $n = k(n - 20)$ dengan $k \ge 2$, sehingga $(k - 1)n = 20k \implies n = 20 + \frac{20}{k - 1}$. Agar $n$ bulat, $(k - 1)$ harus membagi $20$: $k - 1 \in \{1, 2, 4, 5, 10, 20\}$, yang memberikan $n \in \{40, 30, 25, 24, 22, 21\}$. Jumlah semua nilai $n$ adalah $40 + 30 + 25 + 24 + 22 + 21 = \mathbf{162}$.</p>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 42 -->
+        <article class="soal-item" id="42">
+            <div class="soal-header">
+                <div class="soal-no">No. 42</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Oktober 2015.html#A4">KTOM Oktober 2015 (Bagian A No. 4)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Misalkan $ABCD$ adalah sebuah segiempat konveks yang memenuhi $AB = 10$, $CD = 3\sqrt{6}$, $\angle ABD = 60^\circ$, $\angle BDC = 45^\circ$, dan $BD = 13 + 3\sqrt{3}$. Tentukan panjang $AC$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $16$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1510-4" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Letakkan $B(0, 0)$ dan $D(13 + 3\sqrt{3}, 0)$ pada sumbu-$x$. Karena $\angle ABD = 60^\circ$ dan $AB = 10$, koordinat $A$ adalah $(10\cos 60^\circ, 10\sin 60^\circ) = (5, 5\sqrt{3})$.</p>
+                    <p>Karena $ABCD$ konveks, $C$ berada di bawah sumbu-$x$ dengan $\angle BDC = 45^\circ$ dan $CD = 3\sqrt{6}$, sehingga koordinatnya:
+                    $$C = \bigl(13 + 3\sqrt{3} - 3\sqrt{6}\cos 45^\circ,\ -3\sqrt{6}\sin 45^\circ\bigr) = (13, -3\sqrt{3}).$$
+                    Oleh karena itu, panjang $AC$ adalah:
+                    $$AC = \sqrt{(13 - 5)^2 + (-3\sqrt{3} - 5\sqrt{3})^2} = \sqrt{8^2 + (8\sqrt{3})^2} = \sqrt{64 + 192} = \mathbf{16}.$$</p>
+                </div>
+            </details>
+        </article>
+    </main>
+
+
+    <!-- GeoSVG Rendering -->
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") {
+                    setTimeout(renderDiagrams, 100);
+                    return;
+                }
+
+                const c4 = document.getElementById("geo-ktom1510-4");
+                if (c4 && !c4.querySelector("svg")) {
+                    const g4 = new GeoSVG(c4, { width: 225, height: 165 });
+                    const sc = 8.5, ox = 25, oy = 102;
+                    const B = { x: ox, y: oy }, D = { x: ox + (13 + 3 * Math.SQRT3) * sc, y: oy };
+                    const A = { x: ox + 5 * sc, y: oy - 5 * Math.SQRT3 * sc };
+                    const C = { x: ox + 13 * sc, y: oy + 3 * Math.SQRT3 * sc };
+                    g4.buatPoligon([A, B, C, D], { stroke: "var(--text-main)", strokeWidth: 1.5, fill: "rgba(13,148,136,0.06)" });
+                    g4.buatSegmen(B, D, { stroke: "#0d9488", strokeWidth: 1.2, dashArray: "3,2" });
+                    g4.buatSegmen(A, C, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g4.buatTitik(A, { label: "A", labelPosition: "top-center", size: 2.1, color: "var(--text-main)" });
+                    g4.buatTitik(B, { label: "B", labelPosition: "left", size: 2.1, color: "var(--text-main)" });
+                    g4.buatTitik(C, { label: "C", labelPosition: "bottom-center", size: 2.1, color: "var(--text-main)" });
+                    g4.buatTitik(D, { label: "D", labelPosition: "right", size: 2.1, color: "var(--text-main)" });
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
+
+    <script src="../../scr/script.js"></script>
+</body>
+
+</html>

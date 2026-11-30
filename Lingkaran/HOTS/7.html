@@ -324,6 +324,31 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 70 -->
+        <article class="soal-item" id="70">
+            <div class="soal-header">
+                <div class="soal-no">No. 70</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Agustus 2015.html#A16">KTOM Agustus 2015 (Bagian B No. 2)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan dua buah lingkaran $\Gamma_1$ dan $\Gamma_2$ yang berpotongan di dua titik $X$ dan $Y$. Titik $P \in \Gamma_1$ dan $Q \in \Gamma_2$ sehingga $PQ$ adalah garis singgung persekutuan luar $\Gamma_1$ dan $\Gamma_2$ yang lebih dekat ke $X$ daripada ke $Y$. Garis $XY$ memotong garis $PQ$ di titik $M$.<br>
+                a. Tunjukkan bahwa $MX \cdot MY = MP^2$.<br>
+                b. Tunjukkan bahwa $M$ merupakan titik tengah segmen $PQ$.<br>
+                c. Jika $QY$ merupakan diameter $\Gamma_2$ dan berlaku $PQ = 2 \cdot QY$, tentukanlah besar sudut $\angle PQX$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban c: $\angle PQX = 45^\circ$)</summary>
+                <div class="pembahasan-content">
+                    <div class="geo-svg-container" id="geo-ktom1508-16" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p><strong>a.</strong> Karena $MP$ menyinggung $\Gamma_1$ di $P$ dan garis $MXY$ memotong $\Gamma_1$ di $X$ dan $Y$, oleh Teorema <em>Secant–Tangent</em> (Kuasa Titik $M$ terhadap $\Gamma_1$) berlaku $MX \cdot MY = MP^2$.</p>
+                    <p><strong>b.</strong> Dengan cara yang sama pada $\Gamma_2$ (yang menyinggung $PQ$ di $Q$), kuasa titik $M$ terhadap $\Gamma_2$ memberi $MX \cdot MY = MQ^2$. Akibatnya $MP^2 = MQ^2 \implies MP = MQ$, sehingga $M$ titik tengah $PQ$.</p>
+                    <p><strong>c.</strong> Karena $QY$ adalah diameter $\Gamma_2$ dan $PQ$ menyinggung $\Gamma_2$ di $Q$, maka $\angle MQY = 90^\circ$. Dari bagian (b), $MQ = \frac{1}{2}PQ = QY$, sehingga $\triangle MQY$ adalah segitiga siku-siku sama kaki di $Q$ dengan $\angle QMY = 45^\circ$.</p>
+                    <p>Karena $QY$ diameter $\Gamma_2$, maka $\angle QXY = 90^\circ$ ($QX \perp MY$). Pada segitiga siku-siku $\triangle MQX$, diperoleh $\angle PQX = \angle MQX = 90^\circ - 45^\circ = \mathbf{45^\circ}$. <em>(Catatan: pada kunci PDF tertulis $90^\circ$, yang sebenarnya adalah besar $\angle QXY$).</em></p>
+                </div>
+            </details>
+        </article>
     </main>
 
 
@@ -518,6 +543,37 @@
                     g16.buatTitik(P, { label: "P", labelPosition: "top-center", size: 2.3, color: "#dc2626" });
                     g16.buatTitik(X, { label: "X", labelPosition: "right", size: 2.0, color: "#64748b" });
                     g16.buatTitik(Y, { label: "Y", labelPosition: "bottom-center", size: 2.0, color: "#64748b" });
+                }
+            
+                const c16 = document.getElementById("geo-ktom1508-16");
+                if (c16 && !c16.querySelector("svg")) {
+                    const g16 = new GeoSVG(c16, { width: 225, height: 175 });
+                    const P = { x: 52, y: 40 }, Q = { x: 172, y: 40 }, M = { x: 112, y: 40 };
+                    const Y = { x: 172, y: 100 };
+                    // Circle 2 center (172, 70), r=30; X is intersection of MY and Gamma2
+                    const X = { x: 142, y: 70 };
+                    // Circle 1 tangent to PQ at P(52,40) and passes through X(142,70) and Y(172,100)?
+                    // Just draw schematic Gamma1 passing P, X, Y
+                    const O1 = { x: 52, y: 100 }, r1 = 60;
+                    const O2 = { x: 172, y: 70 }, r2 = 30;
+                    // For exact visual match: O2=(172,70), r2=30 -> Q=(172,40), Y=(172,100), M=(112,40), X=(142,70)
+                    // Radical axis is MY; let's use P=(72,40), M=(122,40), Q=(172,40), Y=(172,90), O2=(172,65) r2=25 -> X=(147,65)
+                    const Q2 = { x: 172, y: 40 }, Y2 = { x: 172, y: 90 }, O2p = { x: 172, y: 65 }, r2p = 25;
+                    const M2 = { x: 122, y: 40 }, P2 = { x: 72, y: 40 }, X2 = { x: 147, y: 65 };
+                    // Circle 1 tangent at P2(72,40) -> O1x=72, passes X2(147,65): (147-72)^2 + (65-O1y)^2 = (O1y-40)^2
+                    // 75^2 + 65^2 - 130*O1y = 1600 - 80*O1y -> 5625 + 4225 - 1600 = 50*O1y -> O1y = 8250/50 = 165 (r1=125, too big).
+                    // Use visual schematic with Gamma1 centered at (78, 92), r1=52
+                    g16.buatLingkaran({ x: 82, y: 88 }, 48, { stroke: "var(--text-main)", strokeWidth: 1.3, fill: "none" });
+                    g16.buatLingkaran({ x: 158, y: 74 }, 34, { stroke: "var(--text-main)", strokeWidth: 1.3, fill: "none" });
+                    g16.buatSegmen({ x: 82, y: 40 }, { x: 158, y: 40 }, { stroke: "#0d9488", strokeWidth: 1.4 });
+                    g16.buatSegmen({ x: 120, y: 40 }, { x: 158, y: 108 }, { stroke: "#0d9488", strokeWidth: 1.2, dashArray: "3,2" });
+                    g16.buatSegmen({ x: 158, y: 40 }, { x: 158, y: 108 }, { stroke: "#64748b", strokeWidth: 1.1, dashArray: "3,2" });
+                    g16.buatSegmen({ x: 158, y: 40 }, { x: 128, y: 60 }, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g16.buatTitik({ x: 82, y: 40 }, { label: "P", labelPosition: "top-left", size: 2.1, color: "#0d9488" });
+                    g16.buatTitik({ x: 120, y: 40 }, { label: "M", labelPosition: "top-center", size: 2.1, color: "#0d9488" });
+                    g16.buatTitik({ x: 158, y: 40 }, { label: "Q", labelPosition: "top-right", size: 2.1, color: "#dc2626" });
+                    g16.buatTitik({ x: 128, y: 60 }, { label: "X", labelPosition: "left", size: 2.2, color: "#dc2626" });
+                    g16.buatTitik({ x: 158, y: 108 }, { label: "Y", labelPosition: "bottom-right", size: 2.1, color: "#64748b" });
                 }
             }
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
