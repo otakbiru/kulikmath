@@ -166,20 +166,28 @@
 -->
         <!-- SOAL 3 
         <article class="soal-item" id="3">
-            <div class="soal-no"></div>
+            <div class="soal-header">
+                <div class="soal-no">No. 3</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Januari 2016.html#A10">KTOM Januari 2016 (No. 10)</a></div>
+            </div>
             <div class="soal-teks">
-                Tulis teks soal ke-3 di sini...
+                <p>Diberikan segitiga $ABC$ dengan panjang $AB = 5$, $BC = 12$, dan $CA = 13$. Titik-titik $B_0, B_1, B_2, \dots$ pada sisi $BC$ dan titik-titik $A_0, A_1, A_2, \dots$ pada sisi $AC$ didefinisikan dengan cara sebagai berikut: $A_0 = A$, $B_0 = B$. Untuk $n \ge 0$, $B_{n+1}$ adalah perpotongan garis bagi $\angle B_n A_n C$ dengan sisi $BC$ dan $A_{n+1}$ adalah perpotongan garis tegak lurus $BC$ yang melewati $B_{n+1}$ dengan sisi $AC$. Hitung nilai dari
+                $$\left(\sum_{n=0}^{\infty} A_n B_{n+1}\right)^2.$$</p>
             </div>
-            <div class="soal-sumber"></div>
-            <button class="btn-solusi">LIHAT PENYELESAIAN</button>
-            <div class="pembahasan-box">
-                <div class="pembahasan-title">Pembahasan:</div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $468$)</summary>
                 <div class="pembahasan-isi">
-                    Tulis pembahasan soal ke-3 di sini...
-                    <div class="kesimpulan">Jadi, </div>
+                    <div class="geo-svg-container" id="geo-ktom1601-10" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Karena $5^2 + 12^2 = 13^2$, segitiga $ABC$ siku-siku di $B$, dan semua segitiga $\triangle A_n B_n C$ sebangun dengan $\triangle ABC$. Pada $\triangle A_0 B_0 C$, garis bagi $\angle B_0 A_0 C$ memotong $BC$ di $B_1$ dengan perbandingan:
+                    $$\frac{B_0 B_1}{B_1 C} = \frac{5}{13} \implies B_0 B_1 = \frac{5}{18} \cdot 12 = \frac{10}{3}, \quad B_1 C = \frac{13}{18} \cdot 12 = \frac{26}{3}.$$
+                    Dengan Teorema Pythagoras pada $\triangle A_0 B_0 B_1$:
+                    $$A_0 B_1 = \sqrt{5^2 + \left(\frac{10}{3}\right)^2} = \frac{5\sqrt{13}}{3}.$$
+                    Rasio kesebangunan $\triangle A_1 B_1 C$ terhadap $\triangle A_0 B_0 C$ adalah $r = \frac{B_1 C}{B_0 C} = \frac{13}{18}$, sehingga panjang $A_n B_{n+1}$ membentuk deret geometri dengan rasio $r = \frac{13}{18}$:
+                    $$\sum_{n=0}^{\infty} A_n B_{n+1} = \frac{\frac{5\sqrt{13}}{3}}{1 - \frac{13}{18}} = 6\sqrt{13}.$$
+                    Kuadratnya adalah $(6\sqrt{13})^2 = 36 \cdot 13 = \mathbf{468}$.</p>
+                    <div class="kesimpulan">Jadi, jawabannya adalah <strong>$468$</strong>.</div>
                 </div>
-                <button class="btn-tutup">TUTUP</button>
-            </div>
+            </details>
         </article>
 -->
         <!-- SOAL 4 
@@ -330,7 +338,75 @@
 
         <!-- Pagination Bawah (Otomatis) -->
         <div class="pagination-wrapper"></div>
+
+
+        <!-- SOAL 3 -->
+        <article class="soal-item" id="3">
+            <div class="soal-header">
+                <div class="soal-no">No. 3</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Januari 2016.html#A10">KTOM Januari 2016 (No. 10)</a></div>
+            </div>
+            <div class="soal-teks">
+                Diberikan segitiga $ABC$ dengan panjang $AB = 5$, $BC = 12$, dan $CA = 13$. Titik-titik $B_0, B_1, B_2, \dots$ pada sisi $BC$ dan titik-titik $A_0, A_1, A_2, \dots$ pada sisi $AC$ didefinisikan dengan cara sebagai berikut: $A_0 = A$, $B_0 = B$. Untuk $n \ge 0$, $B_{n+1}$ adalah perpotongan garis bagi $\angle B_n A_n C$ dengan sisi $BC$ dan $A_{n+1}$ adalah perpotongan garis tegak lurus $BC$ yang melewati $B_{n+1}$ dengan sisi $AC$. Hitung nilai dari
+                $$\left(\sum_{n=0}^{\infty} A_n B_{n+1}\right)^2.$$
+            </div>
+
+            <button class="toggle-btn" onclick="togglePembahasan(this)">
+                <span>💡 Lihat Pembahasan</span>
+            </button>
+            <div class="pembahasan">
+                <div class="pembahasan-judul">Pembahasan:</div>
+                <div id="geo-ktom1601-10" style="margin: 1rem auto; max-width: 440px;"></div>
+                <p>Karena $5^2 + 12^2 = 13^2$, segitiga $ABC$ siku-siku di $B$. Karena $A_{n+1}B_{n+1} \perp BC$, semua segitiga $\triangle A_n B_n C$ sebangun dengan $\triangle ABC$ ($\angle B_n = 90^\circ$).</p>
+                <p>Pada $\triangle A_0 B_0 C$ ($AB = 5, BC = 12, CA = 13$), garis bagi $\angle B_0 A_0 C$ memotong $BC$ di $B_1$ dengan perbandingan:</p>
+                $$\frac{B_0 B_1}{B_1 C} = \frac{A_0 B_0}{A_0 C} = \frac{5}{13} \implies B_0 B_1 = \frac{5}{18} \cdot 12 = \frac{10}{3}, \quad B_1 C = \frac{13}{18} \cdot 12 = \frac{26}{3}.$$
+                <p>Dengan Teorema Pythagoras pada $\triangle A_0 B_0 B_1$:</p>
+                $$A_0 B_1 = \sqrt{5^2 + \left(\frac{10}{3}\right)^2} = \frac{5}{3}\sqrt{3^2 + 2^2} = \frac{5\sqrt{13}}{3}.$$
+                <p>Karena $\triangle A_1 B_1 C \sim \triangle A_0 B_0 C$ dengan rasio kesebangunan $r = \frac{B_1 C}{B_0 C} = \frac{13}{18}$, maka proses yang sama berulang pada setiap langkah dengan rasio tetap $r = \frac{13}{18}$.</p>
+                <p>Jadi jumlah deret geometri tak hingga tersebut adalah:</p>
+                $$\sum_{n=0}^{\infty} A_n B_{n+1} = \frac{A_0 B_1}{1 - r} = \frac{\frac{5\sqrt{13}}{3}}{1 - \frac{13}{18}} = \frac{5\sqrt{13}}{3} \cdot \frac{18}{5} = 6\sqrt{13}.$$
+                <p>Kuadratnya adalah $(6\sqrt{13})^2 = 36 \cdot 13 = \boxed{468}$.</p>
+            </div>
+        </article>
     </main>
+
+
+    <!-- GeoSVG Rendering -->
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") {
+                    setTimeout(renderDiagrams, 100);
+                    return;
+                }
+
+                const c10 = document.getElementById("geo-ktom1601-10");
+                if (c10 && !c10.querySelector("svg")) {
+                    const g10 = new GeoSVG(c10, { width: 245, height: 145 });
+                    const s = 15, bx = 28, by = 118;
+                    const B0 = { x: bx, y: by }, C = { x: bx + 12 * s, y: by }, A0 = { x: bx, y: by - 5 * s };
+                    const B1 = { x: bx + (10 / 3) * s, y: by }, A1 = { x: bx + (10 / 3) * s, y: by - (65 / 18) * s };
+                    const B2 = { x: bx + (155 / 27) * s, y: by }, A2 = { x: bx + (155 / 27) * s, y: by - 5 * (1 - 155 / 324) * s };
+                    g10.buatPoligon([A0, B0, C], { stroke: "var(--text-main)", fill: "rgba(37,99,235,0.06)", strokeWidth: 1.5 });
+                    g10.buatSegmen(A0, B1, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g10.buatSegmen(B1, A1, { stroke: "#2563eb", strokeWidth: 1.1, dashArray: "3,3" });
+                    g10.buatSegmen(A1, B2, { stroke: "#dc2626", strokeWidth: 1.5 });
+                    g10.buatSegmen(B2, A2, { stroke: "#2563eb", strokeWidth: 1.1, dashArray: "3,3" });
+                    g10.buatSiku(A0, B0, C, { size: 7 });
+                    g10.buatSiku(A1, B1, C, { size: 6 });
+                    g10.buatTitik(A0, { label: "A₀", labelPosition: "top-left", size: 2.0, color: "var(--text-main)" });
+                    g10.buatTitik(B0, { label: "B₀", labelPosition: "bottom-left", size: 2.0, color: "var(--text-main)" });
+                    g10.buatTitik(C, { label: "C", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+                    g10.buatTitik(B1, { label: "B₁", labelPosition: "bottom-center", size: 2.0, color: "#dc2626" });
+                    g10.buatTitik(A1, { label: "A₁", labelPosition: "top-right", size: 2.0, color: "#2563eb" });
+                    g10.buatTitik(B2, { label: "B₂", labelPosition: "bottom-center", size: 1.9, color: "#dc2626" });
+                    g10.buatTitik(A2, { label: "A₂", labelPosition: "top-right", size: 1.9, color: "#2563eb" });
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
 
     <script src="../../scr/script.js"></script>
 </body>

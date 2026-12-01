@@ -54,9 +54,10 @@
             </div>
             <details class="pembahasan-box">
                 <summary>Pembahasan (Jawaban: $162$)</summary>
-                <div class="pembahasan-content">
+                <div class="pembahasan-isi">
                     <p>Kelompokkan $n$ garis menurut arah sejajarnya. Jika ada $k$ kelompok garis sejajar, setiap garis pada suatu kelompok memotong semua garis di kelompok lain; karena tiap garis memotong tepat $20$ garis lainnya, setiap kelompok harus memiliki ukuran yang sama, sebut $m = n - 20 \ge 1$.</p>
                     <p>Maka $n = k(n - 20)$ dengan $k \ge 2$, sehingga $(k - 1)n = 20k \implies n = 20 + \frac{20}{k - 1}$. Agar $n$ bulat, $(k - 1)$ harus membagi $20$: $k - 1 \in \{1, 2, 4, 5, 10, 20\}$, yang memberikan $n \in \{40, 30, 25, 24, 22, 21\}$. Jumlah semua nilai $n$ adalah $40 + 30 + 25 + 24 + 22 + 21 = \mathbf{162}$.</p>
+                    <div class="kesimpulan">Jadi, jawabannya adalah <strong>$162$</strong>.</div>
                 </div>
             </details>
         </article>
@@ -73,13 +74,35 @@
             </div>
             <details class="pembahasan-box">
                 <summary>Pembahasan (Jawaban: $16$)</summary>
-                <div class="pembahasan-content">
+                <div class="pembahasan-isi">
                     <div class="geo-svg-container" id="geo-ktom1510-4" style="float:right; margin: 0 0 10px 15px;"></div>
                     <p>Letakkan $B(0, 0)$ dan $D(13 + 3\sqrt{3}, 0)$ pada sumbu-$x$. Karena $\angle ABD = 60^\circ$ dan $AB = 10$, koordinat $A$ adalah $(10\cos 60^\circ, 10\sin 60^\circ) = (5, 5\sqrt{3})$.</p>
                     <p>Karena $ABCD$ konveks, $C$ berada di bawah sumbu-$x$ dengan $\angle BDC = 45^\circ$ dan $CD = 3\sqrt{6}$, sehingga koordinatnya:
                     $$C = \bigl(13 + 3\sqrt{3} - 3\sqrt{6}\cos 45^\circ,\ -3\sqrt{6}\sin 45^\circ\bigr) = (13, -3\sqrt{3}).$$
                     Oleh karena itu, panjang $AC$ adalah:
                     $$AC = \sqrt{(13 - 5)^2 + (-3\sqrt{3} - 5\sqrt{3})^2} = \sqrt{8^2 + (8\sqrt{3})^2} = \sqrt{64 + 192} = \mathbf{16}.$$</p>
+                    <div class="kesimpulan">Jadi, jawabannya adalah <strong>$16$</strong>.</div>
+                </div>
+            </details>
+        </article>
+
+
+        <!-- SOAL 43 -->
+        <article class="soal-item" id="43">
+            <div class="soal-header">
+                <div class="soal-no">No. 43</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Desember 2015.html#A6">KTOM Desember 2015 (Bagian A No. 6)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diberikan sebuah segiempat konveks $ABCD$ dengan $AB = 3$, $BC = 4$, $CD = 13$, $AD = 12$, dan $\angle ABC = 90^\circ$. Berapakah luas segiempat $ABCD$ ini?</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $36$)</summary>
+                <div class="pembahasan-isi">
+                    <div class="geo-svg-container" id="geo-ktom1512-6" style="float:right; margin: 0 0 10px 15px;"></div>
+                    <p>Pada $\triangle ABC$ siku-siku di $B$, berlaku $AC = \sqrt{3^2 + 4^2} = 5$. Pada $\triangle ACD$, karena $5^2 + 12^2 = 13^2$, maka $\triangle ACD$ siku-siku di $A$. Jadi luas segiempat $ABCD$ adalah:
+                    $$[ABCD] = [ABC] + [ACD] = \frac{1}{2}(3)(4) + \frac{1}{2}(5)(12) = 6 + 30 = \mathbf{36}.$$</p>
+                    <div class="kesimpulan">Jadi, jawabannya adalah <strong>$36$</strong>.</div>
                 </div>
             </details>
         </article>
@@ -109,6 +132,20 @@
                     g4.buatTitik(B, { label: "B", labelPosition: "left", size: 2.1, color: "var(--text-main)" });
                     g4.buatTitik(C, { label: "C", labelPosition: "bottom-center", size: 2.1, color: "var(--text-main)" });
                     g4.buatTitik(D, { label: "D", labelPosition: "right", size: 2.1, color: "var(--text-main)" });
+                }
+            
+                const c6 = document.getElementById("geo-ktom1512-6");
+                if (c6 && !c6.querySelector("svg")) {
+                    const g6 = new GeoSVG(c6, { width: 205, height: 175 });
+                    const B = { x: 40, y: 142 }, A = { x: 40, y: 109 }, C = { x: 84, y: 142 };
+                    // AC=55 (scale 11), AD=132 -> perp to AC: AC=(44,33), perp=(33,-44)
+                    const D = { x: 40 + 12 * 11 * (3 / 5), y: 109 - 12 * 11 * (4 / 5) };
+                    g6.buatPoligon([A, B, C, D], { stroke: "var(--text-main)", strokeWidth: 1.5, fill: "rgba(13,148,136,0.08)" });
+                    g6.buatSegmen(A, C, { stroke: "#dc2626", strokeWidth: 1.4, dashArray: "3,2" });
+                    g6.buatTitik(A, { label: "A", labelPosition: "left", size: 2.1, color: "var(--text-main)" });
+                    g6.buatTitik(B, { label: "B", labelPosition: "bottom-left", size: 2.1, color: "var(--text-main)" });
+                    g6.buatTitik(C, { label: "C", labelPosition: "bottom-right", size: 2.1, color: "var(--text-main)" });
+                    g6.buatTitik(D, { label: "D", labelPosition: "top-center", size: 2.1, color: "var(--text-main)" });
                 }
             }
             if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
