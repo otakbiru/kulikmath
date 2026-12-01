@@ -230,6 +230,35 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 109 -->
+        <article class="soal-item" id="109">
+            <div class="soal-header">
+                <div class="soal-no">No. 109</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Februari 2016.html#B4">KTOM Februari 2016 (Bagian B No. 4)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Setiap petak dalam sebuah papan catur takhingga diberi koordinat bilangan bulat (sehingga petak $(x, y)$ bersebelahan dengan petak-petak $(x \pm 1, y \pm 1)$). Misalkan $L(x, y)$ adalah banyaknya langkah minimal yang dibutuhkan seekor kuda untuk melangkah dari petak $(0, 0)$ ke petak $(x, y)$. Tunjukkan bahwa
+                $$L(x, y) \le \frac{1}{3}\max(x, y) + \frac{x + y}{6} + 4$$
+                untuk setiap bilangan bulat positif $x$ dan $y$. Keterangan: $\max(x, y)$ menyatakan nilai terbesar di antara $x$ dan $y$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Bukti: Konstruksi Langkah Kuda)</summary>
+                <div class="pembahasan-isi">
+                    <p>Karena simetri, asumsikan $x \ge y > 0$, sehingga ruas kanan ketaksamaan menjadi $\frac{x}{2} + \frac{y}{6} + 4$. Kita gunakan langkah dasar kuda $(\pm 2, \pm 1)$ dan $(\pm 1, \pm 2)$, serta fakta bahwa dari $(0, 0)$ ke sembarang petak $(u, v)$ dengan $0 \le u, v \le 3$ dapat dicapai dalam paling banyak $4$ langkah ($L(0,0)=0, L(1,0)=3, L(1,1)=2, L(2,0)=2, L(2,1)=1, L(2,2)=4, L(3,0)=3, L(3,1)=2, L(3,2)=3, L(3,3)=2$).</p>
+                    <ul>
+                        <li><strong>Kasus 1 ($x \ge 2y$):</strong> Lakukan langkah $(2, 1)$ sebanyak $y$ kali menuju $(2y, y)$, lalu lakukan pasangan langkah $(2, 1) + (2, -1) = (4, 0)$ sebanyak $q = \lfloor \frac{x - 2y}{4} \rfloor$ kali menuju $(2y + 4q, y)$. Sisa jaraknya adalah $(r, 0)$ dengan $0 \le r \le 3$, yang dapat ditempuh dalam paling banyak $3$ langkah. Total langkah:
+                        $$L(x, y) \le y + 2q + 3 \le y + \frac{x - 2y}{2} + 3 = \frac{x}{2} + 3 < \frac{x}{2} + \frac{y}{6} + 4.$$</li>
+                        <li><strong>Kasus 2 ($y \le x < 2y$):</strong> Lakukan langkah $(2, 1)$ sebanyak $a$ kali dan $(1, 2)$ sebanyak $b$ kali dengan $a = \lfloor \frac{2x - y}{3} \rfloor \ge 0$ dan $b = \lfloor \frac{2y - x}{3} \rfloor \ge 0$. Posisi yang dicapai adalah $(2a + b, a + 2b)$, dengan selisih $(r_x, r_y) = (x - 2a - b, y - a - 2b)$ memenuhi $0 \le r_x, r_y \le 2$ (sehingga dapat ditempuh dalam paling banyak $4$ langkah). Total langkahnya:
+                        $$L(x, y) \le a + b + 4 \le \frac{2x - y}{3} + \frac{2y - x}{3} + 4 = \frac{x + y}{3} + 4 \le \frac{x}{2} + \frac{y}{6} + 4,$$
+                        karena $y \le x \implies \frac{y}{6} \le \frac{x}{6}$.</li>
+                    </ul>
+                    <p>Kedua kasus membuktikan ketaksamaan berlaku untuk semua bilangan bulat positif $x, y$.</p>
+                    <div class="kesimpulan">Jadi, terbukti bahwa $L(x, y) \le \frac{1}{3}\max(x, y) + \frac{x + y}{6} + 4$ untuk semua $x, y \in \mathbb{Z}^+$.</div>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script src="../../scr/script.js"></script>

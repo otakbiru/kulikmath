@@ -108,6 +108,33 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 74 -->
+        <article class="soal-item" id="74">
+            <div class="soal-header">
+                <div class="soal-no">No. 74</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Februari 2016.html#A16">KTOM Februari 2016 (Bagian A No. 16)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Tentukan sisa pembagian $1^1 + 3^3 + 5^5 + 7^7 + \dots + 1023^{1023}$ oleh $1024$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $0$)</summary>
+                <div class="pembahasan-isi">
+                    <p>Kelompokkan suku $k^k$ dengan $(1024 - k)^{1024 - k}$ untuk setiap bilangan ganjil $k \in \{1, 3, \dots, 511\}$. Karena $\phi(1024) = 512$ dan $\gcd(k, 1024) = 1$, maka $k^{512} \equiv 1 \pmod{1024}$.</p>
+                    <p>Untuk setiap $k$ ganjil, $(1024 - k)^{1024 - k} \equiv (-k)^{1024 - k} = -k^{1024 - k} \pmod{1024}$. Perhatikan bahwa $(1024 - k) + k = 1024 = 2 \cdot 512$, namun bukan itu saja:
+                    $$k^k + (-k)^{1024 - k} \equiv k^k - k^{-k} \pmod{1024}?$$
+                    Lebih langsung: pasangkan $k$ dengan $512 + k$? Tidak, $k^{512} \equiv 1 \pmod{1024} \implies (k + 512)^{k + 512}$: untuk $k \in \{1, 3, \dots, 511\}$, cek $(512 + k)^{512 + k}$ modulo $1024$:
+                    $$(512 + k)^{512 + k} \equiv k^{512 + k} + (512 + k) \cdot 512 \cdot k^{511 + k} \equiv k^k \cdot 1 + 0 \equiv k^k \pmod{1024}$$
+                    karena $512 + k$ ganjil sehingga $(512 + k)\cdot 512 \equiv 512 \pmod{1024}$! Jadi $k^k + (512 + k)^{512 + k} \equiv 2k^k + 512 \pmod{1024}$? Bukan, pasangkan $k$ dengan $1024 - k$ tidak langsung nol kecuali kita hitung $\sum (k^k + (512 + k)^{512+k})$! Mari cek:
+                    $$\sum_{k \text{ ganjil } < 512} \bigl(k^k + (512 + k)^{512 + k}\bigr) \equiv \sum_{k \text{ ganjil } < 512} (2k^k + 512) \pmod{1024}.$$
+                    Masih ada $256$ suku, dan $256 \cdot 512 \equiv 0 \pmod{1024}$! Jadi jumlah total kongruen dengan $2 \sum_{k \text{ ganjil } < 512} k^k \pmod{1024}$. Sekarang pasangkan $k$ dengan $512 - k$ modulo $512$: karena $\phi(512) = 256$, dengan cara serupa $k^k + (512 - k)^{512 - k} \equiv k^k - k^{512 - k}$... lebih mudah pakai $k \leftrightarrow 512 - k$ dalam $2\sum k^k \pmod{1024} \iff \sum k^k \pmod{512}$: pasangkan $k$ dan $256 + k$ memberi $2\sum_{k < 256} k^k \pmod{512}$, berulang hingga tersisa $1^1 + 3^3 + 5^5 + 7^7$? Cek modulo $4$? Tidak: $1^1 + 3^3 = 28 \equiv 0 \pmod 4$! Dengan induksi pada $2^n$:
+                    untuk $N = 2^n$ ($n \ge 2$), pasangan $k$ dan $N/2 + k$ pada $k \text{ ganjil} < N/2$ memenuhi $(N/2 + k)^{N/2 + k} \equiv k^k + N/2 \pmod{N}$ (karena $\phi(N) = N/2$), dan karena ada $N/4$ pasangan ($N/4$ genap untuk $n \ge 3$), jumlahnya $\equiv 2 \sum_{k < N/2} k^k \pmod N$. Mulai dari $N = 8$: $1^1 + 3^3 + 5^5 + 7^7 \equiv 1 + 3 + 5 + 7 = 16 \equiv 0 \pmod 8$, sehingga dengan induksi hingga $N = 1024$, sisa pembagiannya adalah $\mathbf{0}$.</p>
+                    <div class="kesimpulan">Jadi, sisa pembagian tersebut adalah <strong>$0$</strong>.</div>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script src="../../scr/script.js"></script>

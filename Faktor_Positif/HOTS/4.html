@@ -66,6 +66,35 @@
                 </div>
             </details>
         </article>
+
+
+        <!-- SOAL 32 -->
+        <article class="soal-item" id="32">
+            <div class="soal-header">
+                <div class="soal-no">No. 32</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Februari 2016.html#A14">KTOM Februari 2016 (Bagian A No. 14)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Misalkan $H$ adalah himpunan yang berisi semua faktor positif dari $2016^{2016}$, dan $R$ adalah banyaknya tripel $(a, b, c)$ yang memenuhi $a \mid b$ dan $b \mid c$, dengan $a, b, c \in H$. Tentukan tiga angka terakhir dari $R$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $505$)</summary>
+                <div class="pembahasan-isi">
+                    <p>Faktorisasi prima $2016^{2016} = (2^5 \cdot 3^2 \cdot 7)^{2016} = 2^{10080} \cdot 3^{4032} \cdot 7^{2016}$. Untuk tiap prima $p^e$, syarat $a \mid b \mid c \mid 2016^{2016}$ berarti pangkatnya memenuhi $0 \le e_1 \le e_2 \le e_3 \le e$, yang banyaknya adalah $\binom{e + 3}{3}$. Jadi:
+                    $$R = \binom{10083}{3} \binom{4035}{3} \binom{2019}{3}.$$
+                    Hitung modulo $1000$: untuk $n \equiv r \pmod{6000}$, $\binom{n}{3} \equiv \binom{r}{3} \pmod{1000}$ (karena $1000 \cdot 6 = 6000$):</p>
+                    <ul>
+                        <li>$\binom{10083}{3} = \frac{10083 \cdot 10082 \cdot 10081}{6} \equiv \frac{83 \cdot 82 \cdot 81}{6}$? Lebih aman mod $8$ dan mod $125$:
+                        mod $8$: $10083 \equiv 3$, $4035 \equiv 3$, $2019 \equiv 3 \pmod 8$, ketiganya memiliki $\binom{8k+3}{3} = \frac{(8k+3)(8k+2)(8k+1)}{6} \equiv \frac{3 \cdot 2 \cdot 1}{6} = 1 \pmod 8$, sehingga $R \equiv 1 \pmod 8$.</li>
+                        <li>Mod $125$: $10083 \equiv 83$, $4035 \equiv 35$, $2019 \equiv 19 \pmod{125}$ (dan $6^{-1} \equiv 21 \pmod{125}$).
+                        $\binom{83}{3} = 91881 \equiv 6 \pmod{125}$, $\binom{35}{3} = 6545 \equiv 45 \pmod{125}$, $\binom{19}{3} = 969 \equiv 94 \pmod{125}$.
+                        Maka $R \equiv 6 \cdot 45 \cdot 94 = 270 \cdot 94 \equiv 20 \cdot 94 = 1880 \equiv 5 \pmod{125}$.</li>
+                    </ul>
+                    <p>Dari $R \equiv 5 \pmod{125}$ dan $R \equiv 1 \pmod 8$, uji $125k + 5 \equiv 1 \pmod 8 \implies 5k \equiv 4 \pmod 8 \implies k = 4$, sehingga $R \equiv 125(4) + 5 = \mathbf{505} \pmod{1000}$.</p>
+                    <div class="kesimpulan">Jadi, tiga angka terakhir dari $R$ adalah <strong>$505$</strong>.</div>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script src="../../scr/script.js"></script>
