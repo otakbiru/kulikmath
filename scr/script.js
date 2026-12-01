@@ -12,9 +12,9 @@ const KONFIGURASI_IKLAN = {
         indexTop: {
             aktif: true,
             label: "Iklan / Sponsor",
-            gambar: "",        // contoh: "ads/index-top.png"
+            gambar: "ads/pasang.jpg",        // contoh: "ads/index-top.png"
             gambarMobile: "",  // opsional: "ads/index-top-mobile.png"
-            tautan: "#",       // contoh: "https://..."
+            tautan: "https://wa.me/6288808900022?text=Halo%20,saya mau pasang di web KulikMath",       // contoh: "https://..."
             alt: "Banner Iklan Atas",
             ukuran: "728 × 90"
         },
@@ -379,6 +379,9 @@ const DAFTAR_ARSIP = [
             { judul: "KTOM Agustus 2015", file: "KTOM Agustus 2015.html" },
             { judul: "KTOM September 2015", file: "KTOM September 2015.html" },
             { judul: "KTOM Oktober 2015", file: "KTOM Oktober 2015.html" },
+            { judul: "KTOM November 2015", file: "KTOM November 2015.html" },
+            { judul: "KTOM Desember 2015", file: "KTOM Desember 2015.html" },
+            { judul: "KTOM Januari 2016", file: "KTOM Januari 2016.html" },
             { judul: "KTOM September 2026", file: "KTOM September 2026.html" },
             { judul: "KTOM Oktober 2026", file: "KTOM Oktober 2026.html" },
             { judul: "KTOM November 2026", file: "KTOM November 2026 - Kontes Akhir Tahun 2026 Babak 1.html" }
@@ -674,7 +677,7 @@ function initSoalAndMateriPage() {
             if (detailsSolusi && !item.querySelector(".btn-solusi")) {
                 const summaryEl = detailsSolusi.querySelector("summary");
                 const summaryHTML = summaryEl ? summaryEl.innerHTML.trim() : "Pembahasan:";
-                const contentEl = detailsSolusi.querySelector(".pembahasan-content");
+                const contentEl = detailsSolusi.querySelector(".pembahasan-isi, .pembahasan-content");
                 const bodyHTML = contentEl ? contentEl.innerHTML : detailsSolusi.innerHTML;
 
                 const btn = document.createElement("button");
