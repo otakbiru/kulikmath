@@ -11,6 +11,11 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
 
+    <!-- GeoSVG.js -->
+    <script src="../../scr/GeoSVG.js"
+        onerror="this.onerror=null; var s = document.createElement('script'); s.src='https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js'; document.head.appendChild(s);">
+        </script>
+
     <!-- Style Blog -->
     <link rel="stylesheet" href="../../scr/style.css">
 </head>
@@ -259,7 +264,49 @@
                 </div>
             </details>
         </article>
+
+        <!-- SOAL 110 -->
+        <article class="soal-item" id="110">
+            <div class="soal-header">
+                <div class="soal-no">No. 110</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#B5">KTOM Maret 2016 (Bagian B No. 5)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Misalkan $ABC$ adalah segitiga siku-siku dengan sisi miring $AB$. Diketahui sisi-sisinya bilangan bulat dengan $BC$ genap dan $\gcd(AB, AC, CB) = 1$. Titik $D$ terletak pada $BC$ sehingga $AD$ garis bagi segitiga $ABC$. Buktikan bahwa $AD$ bilangan rasional jika dan hanya jika $AB$ kuadrat dari suatu bilangan asli.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Bukti Lengkap)</summary>
+                <div class="pembahasan-isi">
+                    <div class="geo-svg-container" id="geo-ktom1603-b5" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+                    <p>Misalkan $a = BC$, $b = AC$, $c = AB$ ($a^2 + b^2 = c^2$). Dari Teorema Garis Bagi, $CD = \frac{ab}{b+c}$, sehingga $AD^2 = b^2 + CD^2 = \frac{2b^2c}{b+c}$.</p>
+                    <p>Karena $a$ genap dan $\gcd(a,b,c) = 1$, maka $\gcd(b,c) = 1$ dengan $b, c$ ganjil. Dari $\left(\frac{a}{2}\right)^2 = \left(\frac{c+b}{2}\right)\left(\frac{c-b}{2}\right)$ dengan $\gcd\!\left(\frac{c+b}{2}, \frac{c-b}{2}\right) = 1$, diperoleh $b+c = 2m^2$ ($m \in \mathbb{N}$). Akibatnya $AD = \frac{b}{m}\sqrt{c}$, sehingga $AD \in \mathbb{Q} \iff \sqrt{c} \in \mathbb{Q} \iff c = k^2$ untuk suatu $k \in \mathbb{N}$. $\blacksquare$</p>
+                    <div class="kesimpulan">Terbukti bahwa $AD \in \mathbb{Q}$ jika dan hanya jika $AB$ adalah kuadrat dari suatu bilangan asli.</div>
+                </div>
+            </details>
+        </article>
     </main>
+
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+                const cb5 = document.getElementById("geo-ktom1603-b5");
+                if (cb5 && !cb5.querySelector("svg")) {
+                    const gb5 = new GeoSVG(cb5, { width: 290, height: 150 });
+                    const C = { x: 40, y: 120 }, B = { x: 260, y: 120 }, A = { x: 40, y: 55.8 }, D = { x: 88.1, y: 120 };
+                    gb5.buatPoligon([A, B, C], { stroke: "var(--text-main)", fill: "rgba(37,99,235,0.06)", strokeWidth: 1.6 });
+                    gb5.buatSegmen(A, D, { stroke: "#059669", strokeWidth: 1.7 });
+                    gb5.buatSiku(A, C, B, { size: 10, stroke: "#4f46e5", strokeWidth: 1.2 });
+                    gb5.buatTitik(A, { label: "A", labelPosition: "top-left", size: 2.0, color: "var(--text-main)" });
+                    gb5.buatTitik(B, { label: "B", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+                    gb5.buatTitik(C, { label: "C", labelPosition: "bottom-left", size: 2.0, color: "#4f46e5" });
+                    gb5.buatTitik(D, { label: "D", labelPosition: "bottom-center", size: 2.1, color: "#059669" });
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
 
     <script src="../../scr/script.js"></script>
 </body>

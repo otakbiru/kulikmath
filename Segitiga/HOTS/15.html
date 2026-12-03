@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segitiga - Soal HOTS (Bagian 15)</title>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+  <!-- GeoSVG.js -->
+  <script src="https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js"></script>
+
+  <!-- Style Blog -->
+  <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="home-btn">🏠 HOME</a>
+      <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header Soal -->
+    <div class="page-header">
+      <p class="intro-text">
+        Berikut adalah soal tingkat <span id="auto-level" class="level-highlight">...</span>
+        materi <span class="topic-highlight">Segitiga</span>
+      </p>
+      <div id="level-nav" class="level-nav"></div>
+    </div>
+
+    <!-- Pagination Atas (Otomatis) -->
+    <div class="pagination-wrapper" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
+
+    <!-- SOAL 141 -->
+    <article class="soal-item" id="141">
+      <div class="soal-header">
+        <div class="soal-no">No. 141</div>
+        <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A2">KTOM Maret 2016 (Bagian A No. 2)</a></div>
+      </div>
+      <div class="soal-teks">
+        <p>Misalkan $\triangle OAB$, $\triangle OBC$, dan $\triangle OCD$ adalah segitiga-segitiga sama kaki dengan $\angle OAB = \angle OBC = \angle OCD = 90^{\circ}$. Jika luas $\triangle OCD$ adalah $2016$, tentukan luas $\triangle OAB$.</p>
+      </div>
+      <details class="pembahasan-box">
+        <summary>Pembahasan (Jawaban: $504$)</summary>
+        <div class="pembahasan-isi">
+          <div class="geo-svg-container" id="geo-ktom1603-a2" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+          <p>Misalkan $OA = AB = s$. Dengan Teorema Pythagoras: $OB = s\sqrt{2}$, $BC = OB = s\sqrt{2}$, sehingga $OC = 2s$, dan $CD = OC = 2s$.</p>
+          <p>Luas $\triangle OAB = \frac{1}{2}s^2$ sedangkan $[\triangle OCD] = \frac{1}{2}(2s)^2 = 2s^2 = 4\,[\triangle OAB]$. Karena $[\triangle OCD] = 2016$, maka $[\triangle OAB] = \frac{2016}{4} = \mathbf{504}$.</p>
+          <div class="kesimpulan">Jadi, luas $\triangle OAB$ adalah <strong>$504$</strong>.</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- SOAL 142 -->
+    <article class="soal-item" id="142">
+      <div class="soal-header">
+        <div class="soal-no">No. 142</div>
+        <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#B3">KTOM Maret 2016 (Bagian B No. 3)</a></div>
+      </div>
+      <div class="soal-teks">
+        <p>Diberikan segitiga sama kaki $ABC$ dengan $BA = BC$. Titik $P$ dan $Q$ dipilih pada sisi $AB$ dan $BC$, berturut-turut, sedemikian sehingga $AP + CQ = PQ$. Sebuah garis yang sejajar dengan $BC$ dan melewati titik tengah dari segmen $PQ$ memotong $AC$ di titik $X$. Tentukan semua nilai yang mungkin untuk $\angle PXQ$.</p>
+      </div>
+      <details class="pembahasan-box">
+        <summary>Pembahasan (Jawaban: $90^{\circ}$)</summary>
+        <div class="pembahasan-isi">
+          <div class="geo-svg-container" id="geo-ktom1603-b3" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+          <p>Misalkan $M$ titik tengah $PQ$. Tarik garis melalui $P$ sejajar $BC$ memotong $AC$ di $R$. Karena $\angle PAR = \angle BAC = \angle ACB = \angle ARP$, maka $PR = AP$.</p>
+          <p>Pada trapesium $PRCQ$ ($PR \parallel CQ$), garis $MX \parallel BC$ melalui titik tengah $M$ adalah garis tengah trapesium, sehingga $MX = \frac{PR + CQ}{2} = \frac{AP + CQ}{2} = \frac{PQ}{2} = MP = MQ$. Jadi $P, X, Q$ pada lingkaran berdiameter $PQ$, mengakibatkan $\angle PXQ = \mathbf{90^{\circ}}$ (selalu dapat dicapai dengan memilih $AP = CQ$). $\blacksquare$</p>
+          <div class="kesimpulan">Jadi, satu-satunya nilai yang mungkin untuk $\angle PXQ$ adalah <strong>$90^{\circ}$</strong>.</div>
+        </div>
+      </details>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      function renderDiagrams() {
+        if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+        const ca2 = document.getElementById("geo-ktom1603-a2");
+        if (ca2 && !ca2.querySelector("svg")) {
+          const g2 = new GeoSVG(ca2, { width: 320, height: 220 });
+          const O = { x: 185, y: 195 }, A = { x: 265, y: 195 }, B = { x: 265, y: 115 }, C = { x: 185, y: 35 }, D = { x: 25, y: 35 };
+          g2.buatPoligon([O, C, D], { stroke: "#059669", fill: "rgba(5,150,105,0.08)", strokeWidth: 1.5 });
+          g2.buatPoligon([O, B, C], { stroke: "#0284c7", fill: "rgba(2,132,199,0.08)", strokeWidth: 1.5 });
+          g2.buatPoligon([O, A, B], { stroke: "#4f46e5", fill: "rgba(79,70,229,0.12)", strokeWidth: 1.7 });
+          g2.buatSiku(O, A, B, { size: 10, stroke: "#4f46e5", strokeWidth: 1.2 });
+          g2.buatSiku(O, B, C, { size: 10, stroke: "#0284c7", strokeWidth: 1.2 });
+          g2.buatSiku(O, C, D, { size: 10, stroke: "#059669", strokeWidth: 1.2 });
+          g2.buatTeks(235, 172, "L=504", { color: "#4f46e5", fontSize: 10, fontWeight: "bold" });
+          g2.buatTeks(215, 112, "2L=1008", { color: "#0284c7", fontSize: 10, fontWeight: "bold" });
+          g2.buatTeks(115, 82, "4L=2016", { color: "#059669", fontSize: 10, fontWeight: "bold" });
+          g2.buatTitik(O, { label: "O", labelPosition: "bottom-left", size: 2.0, color: "var(--text-main)" });
+          g2.buatTitik(A, { label: "A", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+          g2.buatTitik(B, { label: "B", labelPosition: "top-right", size: 2.0, color: "var(--text-main)" });
+          g2.buatTitik(C, { label: "C", labelPosition: "top-right", size: 2.0, color: "var(--text-main)" });
+          g2.buatTitik(D, { label: "D", labelPosition: "top-left", size: 2.0, color: "var(--text-main)" });
+        }
+        const cb3 = document.getElementById("geo-ktom1603-b3");
+        if (cb3 && !cb3.querySelector("svg")) {
+          const gb3 = new GeoSVG(cb3, { width: 270, height: 225 });
+          const ux = 135, uy = 200, sc = 88;
+          const pt = (u, v) => ({ x: ux + u * sc, y: uy - v * sc });
+          const A = pt(-1, 0), C = pt(1, 0), B = pt(0, 2);
+          const P = pt(-0.8, 0.4), R = pt(-0.6, 0), X = pt(0.2, 0), Q = pt(5 / 9, 8 / 9), M = pt(-11 / 90, 58 / 90);
+          const rCirc = (29 / 90) * Math.sqrt(5) * sc;
+          gb3.buatPoligon([A, B, C], { stroke: "var(--text-main)", fill: "rgba(37,99,235,0.05)", strokeWidth: 1.6 });
+          gb3.buatLingkaran(M, rCirc, { stroke: "#059669", fill: "none", strokeWidth: 1.2, dashArray: "4,3" });
+          gb3.buatSegmen(P, R, { stroke: "#4f46e5", strokeWidth: 1.5 });
+          gb3.buatSegmen(M, X, { stroke: "#d97706", strokeWidth: 1.5, dashArray: "3,2" });
+          gb3.buatSegmen(P, Q, { stroke: "#059669", strokeWidth: 1.6 });
+          gb3.buatSegmen(P, X, { stroke: "#dc2626", strokeWidth: 1.5 });
+          gb3.buatSegmen(Q, X, { stroke: "#dc2626", strokeWidth: 1.5 });
+          gb3.buatSiku(P, X, Q, { size: 9, stroke: "#dc2626", strokeWidth: 1.2 });
+          gb3.buatTitik(A, { label: "A", labelPosition: "bottom-left", size: 2.0, color: "var(--text-main)" });
+          gb3.buatTitik(B, { label: "B", labelPosition: "top-center", size: 2.0, color: "var(--text-main)" });
+          gb3.buatTitik(C, { label: "C", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+          gb3.buatTitik(P, { label: "P", labelPosition: "left", size: 2.0, color: "#4f46e5" });
+          gb3.buatTitik(Q, { label: "Q", labelPosition: "right", size: 2.0, color: "#059669" });
+          gb3.buatTitik(R, { label: "R", labelPosition: "bottom-center", size: 2.0, color: "#4f46e5" });
+          gb3.buatTitik(M, { label: "M", labelPosition: "top-left", size: 2.0, color: "#d97706" });
+          gb3.buatTitik(X, { label: "X", labelPosition: "bottom-center", size: 2.1, color: "#dc2626" });
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+      else renderDiagrams();
+    })();
+  </script>
+
+  <script src="../../scr/script.js"></script>
+</body>
+
+</html>

@@ -256,12 +256,49 @@
                 </div>
             </details>
         </article>
+
+        <!-- SOAL 20 -->
+        <article class="soal-item" id="20">
+            <div class="soal-header">
+                <div class="soal-no">No. 20</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A6">KTOM Maret 2016 (Bagian A No. 6)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Diketahui $\triangle ABC$ yang memiliki titik pusat lingkaran dalam $I$. Misalkan perkalian panjang $AB$ dan $AC$ adalah $48$ dan $\cos\angle BAC = \dfrac{7}{8}$. Jika panjang $AI = \dfrac{4\sqrt{15}}{3}$, tentukan keliling $\triangle ABC$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $18$)</summary>
+                <div class="pembahasan-isi">
+                    <div class="geo-svg-container" id="geo-ktom1603-a6" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+                    <p>Dari $\cos A = \frac{7}{8}$ ($0^\circ < A < 180^\circ$), diperoleh $\sin A = \frac{\sqrt{15}}{8}$ dan $\sin\frac{A}{2} = \sqrt{\frac{1 - 7/8}{2}} = \frac{1}{4}$.</p>
+                    <p>Jari-jari lingkaran dalam $\triangle ABC$ adalah $r = AI\sin\frac{A}{2} = \frac{4\sqrt{15}}{3} \cdot \frac{1}{4} = \frac{\sqrt{15}}{3}$. Luas $[\triangle ABC] = \frac{1}{2} \cdot 48 \cdot \frac{\sqrt{15}}{8} = 3\sqrt{15}$. Karena $[\triangle ABC] = r \cdot s$, diperoleh $s = 9$, sehingga kelilingnya $2s = \mathbf{18}$.</p>
+                    <div class="kesimpulan">Jadi, keliling $\triangle ABC$ adalah <strong>$18$</strong>.</div>
+                </div>
+            </details>
+        </article>
     </main>
 
     <script>
         (function () {
             function renderDiagram() {
                 if (typeof GeoSVG === "undefined") return;
+                const ca6 = document.getElementById("geo-ktom1603-a6");
+                if (ca6 && !ca6.querySelector("svg")) {
+                    const g6 = new GeoSVG(ca6, { width: 290, height: 180 });
+                    const s = 29, ax = 25, ay = 152, sq15 = Math.sqrt(15);
+                    const pt = (x, y) => ({ x: ax + x * s, y: ay - y * s });
+                    const A = pt(0, 0), B = pt(8, 0), C = pt(21 / 4, (3 * sq15) / 4), I = pt(5, sq15 / 3), D = pt(5, 0);
+                    g6.buatPoligon([A, B, C], { stroke: "var(--text-main)", fill: "rgba(37,99,235,0.06)", strokeWidth: 1.6 });
+                    g6.buatLingkaran(I, (sq15 / 3) * s, { stroke: "#059669", fill: "rgba(5,150,105,0.08)", strokeWidth: 1.4 });
+                    g6.buatSegmen(A, I, { stroke: "#4f46e5", strokeWidth: 1.5 });
+                    g6.buatSegmen(I, D, { stroke: "#dc2626", strokeWidth: 1.4, dashArray: "3,2" });
+                    g6.buatSiku(A, D, I, { size: 9, stroke: "#dc2626", strokeWidth: 1.2 });
+                    g6.buatTitik(A, { label: "A", labelPosition: "bottom-left", size: 2.0, color: "var(--text-main)" });
+                    g6.buatTitik(B, { label: "B", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+                    g6.buatTitik(C, { label: "C", labelPosition: "top-center", size: 2.0, color: "var(--text-main)" });
+                    g6.buatTitik(I, { label: "I", labelPosition: "top-right", size: 2.1, color: "#059669" });
+                    g6.buatTitik(D, { label: "D", labelPosition: "bottom-center", size: 2.0, color: "#dc2626" });
+                }
                 const c12 = document.getElementById("geo-osp12-12");
                 if (c12 && !c12.querySelector("svg")) {
                     const g12 = new GeoSVG(c12, { width: 230, height: 140 });

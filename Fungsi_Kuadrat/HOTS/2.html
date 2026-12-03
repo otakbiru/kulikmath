@@ -11,6 +11,11 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
 
+    <!-- GeoSVG.js -->
+    <script src="../../scr/GeoSVG.js"
+        onerror="this.onerror=null; var s = document.createElement('script'); s.src='https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js'; document.head.appendChild(s);">
+        </script>
+
     <!-- Style Blog -->
     <link rel="stylesheet" href="../../scr/style.css">
 </head>
@@ -133,7 +138,57 @@
                 </div>
             </details>
         </article>
+
+        <!-- SOAL 15 -->
+        <article class="soal-item" id="15">
+            <div class="soal-header">
+                <div class="soal-no">No. 15</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A5">KTOM Maret 2016 (Bagian A No. 5)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Suatu bujur sangkar yang berpusat di $(0, 10)$ memiliki dua titik sudut yang bertetangga (bersebelahan) pada sumbu-$x$. Jika diketahui bahwa dua titik sudut lainnya terletak pada grafik fungsi $f(x) = c - x^{2}$, tentukan nilai dari $c$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $120$)</summary>
+                <div class="pembahasan-isi">
+                    <div class="geo-svg-container" id="geo-ktom1603-a5" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+                    <p>Karena dua titik sudut yang bertetangga terletak pada sumbu-$x$ ($y = 0$), ruas garis penghubungnya merupakan salah satu sisi horizontal bujur sangkar. Jarak pusat $(0, 10)$ ke sisi tersebut adalah $\frac{s}{2} = 10 \implies s = 20$.</p>
+                    <p>Keempat titik sudutnya adalah $(-10, 0), (10, 0), (10, 20),$ dan $(-10, 20)$. Substitusi $(10, 20)$ ke $f(x) = c - x^{2}$ memberi $20 = c - 10^{2} \implies c = \mathbf{120}$.</p>
+                    <div class="kesimpulan">Jadi, nilai dari $c$ adalah <strong>$120$</strong>.</div>
+                </div>
+            </details>
+        </article>
     </main>
+
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+                const ca5 = document.getElementById("geo-ktom1603-a5");
+                if (ca5 && !ca5.querySelector("svg")) {
+                    const g5 = new GeoSVG(ca5, { width: 280, height: 220 });
+                    const ox = 140, oy = 185;
+                    g5.buatSegmen({ x: 30, y: oy }, { x: 250, y: oy }, { stroke: "#64748b", strokeWidth: 1.2 });
+                    g5.buatSegmen({ x: ox, y: 205 }, { x: ox, y: 20 }, { stroke: "#64748b", strokeWidth: 1.2 });
+                    const A = { x: 95, y: oy }, B = { x: 185, y: oy }, C = { x: 185, y: 95 }, D = { x: 95, y: 95 }, M = { x: ox, y: 140 };
+                    g5.buatPoligon([A, B, C, D], { stroke: "#4f46e5", fill: "rgba(79,70,229,0.10)", strokeWidth: 1.6 });
+                    g5.buatSegmen(M, { x: ox, y: oy }, { stroke: "#4f46e5", strokeWidth: 1.2, dashArray: "3,3" });
+                    const pts = [];
+                    for (let dx = -60; dx <= 60; dx += 5) {
+                        pts.push({ x: ox + dx, y: 35 + (60 / (45 * 45)) * dx * dx });
+                    }
+                    g5.buatKurvaHalus(pts, { stroke: "#dc2626", strokeWidth: 1.7, fill: "none" });
+                    g5.buatTitik(M, { label: "M(0,10)", labelPosition: "right", size: 2.2, color: "#4f46e5" });
+                    g5.buatTitik(A, { label: "A(-10,0)", labelPosition: "bottom-left", size: 2.0, color: "var(--text-main)" });
+                    g5.buatTitik(B, { label: "B(10,0)", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+                    g5.buatTitik(C, { label: "C(10,20)", labelPosition: "top-right", size: 2.1, color: "#059669" });
+                    g5.buatTitik(D, { label: "D(-10,20)", labelPosition: "top-left", size: 2.1, color: "#059669" });
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
 
     <script src="../../scr/script.js"></script>
 </body>

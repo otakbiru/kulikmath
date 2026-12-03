@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AM GM HM QM - Soal HOTS (Bagian 4)</title>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+  <!-- GeoSVG.js -->
+  <script src="https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js"></script>
+
+  <!-- Style Blog -->
+  <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="home-btn">🏠 HOME</a>
+      <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header Soal -->
+    <div class="page-header">
+      <p class="intro-text">
+        Berikut adalah soal tingkat <span id="auto-level" class="level-highlight">...</span>
+        materi <span class="topic-highlight">AM GM HM QM</span>
+      </p>
+      <div id="level-nav" class="level-nav"></div>
+    </div>
+
+    <!-- Pagination Atas (Otomatis) -->
+    <div class="pagination-wrapper" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
+
+    <!-- SOAL 31 -->
+    <article class="soal-item" id="31">
+      <div class="soal-header">
+        <div class="soal-no">No. 31</div>
+        <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A14">KTOM Maret 2016 (Bagian A No. 14)</a></div>
+      </div>
+      <div class="soal-teks">
+        <p>Misalkan $ABCD$ adalah segiempat tali busur. Diagonal $AC$ dan $BD$ berpotongan di titik $E$. Jika panjang $BD = 24$, tentukan rata-rata harmonik terbesar yang mungkin untuk panjang $AE$ dan $EC$.</p>
+      </div>
+      <details class="pembahasan-box">
+        <summary>Pembahasan (Jawaban: $12$)</summary>
+        <div class="pembahasan-isi">
+          <div class="geo-svg-container" id="geo-ktom1603-a14" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+          <p>Misalkan $AE = x, EC = y, BE = u, ED = v$ ($u + v = 24$). Dengan Teorema Kuasa Titik ($xy = uv$) dan ketaksamaan $\text{HM} \le \text{GM} \le \text{AM}$:</p>
+          <p>$$\text{HM}(x, y) = \frac{2xy}{x + y} \le \sqrt{xy} = \sqrt{uv} \le \frac{u + v}{2} = 12.$$</p>
+          <p>Nilai $12$ tercapai ketika $ABCD$ persegi panjang berdiameter $AC = BD = 24$ ($x = y = u = v = 12$).</p>
+          <div class="kesimpulan">Jadi, rata-rata harmonik terbesar adalah <strong>$12$</strong>.</div>
+        </div>
+      </details>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      function renderDiagrams() {
+        if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+        const ca14 = document.getElementById("geo-ktom1603-a14");
+        if (ca14 && !ca14.querySelector("svg")) {
+          const g14 = new GeoSVG(ca14, { width: 240, height: 220 });
+          const cx = 120, cy = 110, R = 82;
+          const onC = (deg) => ({ x: cx + R * Math.cos(deg * Math.PI / 180), y: cy - R * Math.sin(deg * Math.PI / 180) });
+          const A = onC(142), B = onC(206), C = onC(-46), D = onC(34);
+          const E = g14.buatTitikPotongGaris(A, C, B, D);
+          g14.buatLingkaran({ x: cx, y: cy }, R, { stroke: "#94a3b8", fill: "none", strokeWidth: 1.3 });
+          g14.buatPoligon([A, B, C, D], { stroke: "var(--text-main)", fill: "rgba(79,70,229,0.06)", strokeWidth: 1.5 });
+          g14.buatSegmen(A, C, { stroke: "#4f46e5", strokeWidth: 1.6 });
+          g14.buatSegmen(B, D, { stroke: "#059669", strokeWidth: 1.6 });
+          g14.buatTitik(A, { label: "A", labelPosition: "top-left", size: 2.0, color: "#4f46e5" });
+          g14.buatTitik(B, { label: "B", labelPosition: "bottom-left", size: 2.0, color: "#059669" });
+          g14.buatTitik(C, { label: "C", labelPosition: "bottom-right", size: 2.0, color: "#4f46e5" });
+          g14.buatTitik(D, { label: "D", labelPosition: "top-right", size: 2.0, color: "#059669" });
+          if (E) g14.buatTitik(E, { label: "E", labelPosition: "top-center", size: 2.1, color: "#dc2626" });
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+      else renderDiagrams();
+    })();
+  </script>
+
+  <script src="../../scr/script.js"></script>
+</body>
+
+</html>

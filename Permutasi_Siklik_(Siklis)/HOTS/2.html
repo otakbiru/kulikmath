@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permutasi Siklik - Soal HOTS (Bagian 2)</title>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+  <!-- GeoSVG.js -->
+  <script src="https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js"></script>
+
+  <!-- Style Blog -->
+  <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="home-btn">🏠 HOME</a>
+      <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header Soal -->
+    <div class="page-header">
+      <p class="intro-text">
+        Berikut adalah soal tingkat <span id="auto-level" class="level-highlight">...</span>
+        materi <span class="topic-highlight">Permutasi Siklik</span>
+      </p>
+      <div id="level-nav" class="level-nav"></div>
+    </div>
+
+    <!-- Pagination Atas (Otomatis) -->
+    <div class="pagination-wrapper" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
+
+    <!-- SOAL 15 -->
+    <article class="soal-item" id="15">
+      <div class="soal-header">
+        <div class="soal-no">No. 15</div>
+        <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A4">KTOM Maret 2016 (Bagian A No. 4)</a></div>
+      </div>
+      <div class="soal-teks">
+        <p>Tentukan banyaknya cara empat pasang suami-istri dapat duduk pada meja bundar dengan $10$ kursi identik sedemikian sehingga setiap pasang suami-istri duduk bersebelahan.</p>
+      </div>
+      <details class="pembahasan-box">
+        <summary>Pembahasan (Jawaban: $960$)</summary>
+        <div class="pembahasan-isi">
+          <div class="geo-svg-container" id="geo-ktom1603-a4" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+          <p>Terdapat $4$ blok pasangan yang berbeda ($P_1, P_2, P_3, P_4$) dan $2$ kursi kosong yang identik ($K, K$). Kunci posisi $P_1$ untuk menghilangkan simetri rotasi, lalu susun $5$ objek sisanya dalam $\frac{5!}{2!} = 60$ cara.</p>
+          <p>Setiap pasangan dapat bertukar posisi dalam $2$ cara, sehingga totalnya $60 \times 2^{4} = \mathbf{960}$ cara.</p>
+          <div class="kesimpulan">Jadi, banyaknya cara duduk adalah <strong>$960$</strong>.</div>
+        </div>
+      </details>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      function renderDiagrams() {
+        if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+        const ca4 = document.getElementById("geo-ktom1603-a4");
+        if (ca4 && !ca4.querySelector("svg")) {
+          const g4 = new GeoSVG(ca4, { width: 250, height: 240 });
+          const cx = 125, cy = 120, rTable = 50, rSeat = 78;
+          const seat = (deg) => ({ x: cx + rSeat * Math.cos(deg * Math.PI / 180), y: cy + rSeat * Math.sin(deg * Math.PI / 180) });
+          g4.buatLingkaran({ x: cx, y: cy }, rTable, { stroke: "#94a3b8", fill: "rgba(148,163,184,0.08)", strokeWidth: 1.5 });
+          g4.buatTeks(cx, cy, "10 Kursi", { color: "var(--text-main)", fontSize: 11, fontWeight: "bold" });
+          [
+            { a1: -108, a2: -72, col: "#4f46e5" },
+            { a1: 0, a2: 36, col: "#0284c7" },
+            { a1: 72, a2: 108, col: "#d97706" },
+            { a1: 180, a2: 216, col: "#059669" }
+          ].forEach((cp, idx) => {
+            const s1 = seat(cp.a1), s2 = seat(cp.a2);
+            g4.buatSegmen(s1, s2, { stroke: cp.col, strokeWidth: 3 });
+            g4.buatTitik(s1, { label: "S" + (idx + 1), labelPosition: "top-center", size: 3.5, color: cp.col });
+            g4.buatTitik(s2, { label: "I" + (idx + 1), labelPosition: "bottom-center", size: 3.5, color: cp.col });
+          });
+          [-36, 144].forEach((deg) => {
+            g4.buatTitik(seat(deg), { label: "K", labelPosition: "top-right", size: 3.2, color: "#64748b" });
+          });
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+      else renderDiagrams();
+    })();
+  </script>
+
+  <script src="../../scr/script.js"></script>
+</body>
+
+</html>

@@ -383,6 +383,7 @@ const DAFTAR_ARSIP = [
             { judul: "KTOM Desember 2015", file: "KTOM Desember 2015.html" },
             { judul: "KTOM Januari 2016", file: "KTOM Januari 2016.html" },
             { judul: "KTOM Februari 2016", file: "KTOM Februari 2016.html" },
+            { judul: "KTOM Maret 2016", file: "KTOM Maret 2016.html" },
             { judul: "KTOM September 2026", file: "KTOM September 2026.html" },
             { judul: "KTOM Oktober 2026", file: "KTOM Oktober 2026.html" },
             { judul: "KTOM November 2026", file: "KTOM November 2026 - Kontes Akhir Tahun 2026 Babak 1.html" }

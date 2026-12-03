@@ -168,7 +168,54 @@
                 </div>
             </details>
         </article>
+
+        <!-- SOAL 26 -->
+        <article class="soal-item" id="26">
+            <div class="soal-header">
+                <div class="soal-no">No. 26</div>
+                <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A20">KTOM Maret 2016 (Bagian A No. 20)</a></div>
+            </div>
+            <div class="soal-teks">
+                <p>Sebuah papan $5 \times 5$ diisi bilangan $1, 2, 3, 4, 5$ sehingga setiap baris, setiap kolom, dan setiap diagonal yang mengandung lima bilangan hanya diisi oleh masing-masing bilangan sekali saja. Jika $S$ adalah jumlah bilangan pada empat kotak di bawah kedua diagonal, tentukan nilai terbesar dari $S$.</p>
+            </div>
+            <details class="pembahasan-box">
+                <summary>Pembahasan (Jawaban: $17$)</summary>
+                <div class="pembahasan-isi">
+                    <div class="geo-svg-container" id="geo-ktom1603-a20" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+                    <p>Keempat kotak di bawah kedua diagonal adalah $(4,3), (5,2), (5,3), (5,4)$. Karena $(5,2), (5,3), (5,4)$ sebaris, jumlah ketiganya $\le 5+4+3=12$ dan $a_{4,3} \le 5$, sehingga $S \le 17$.</p>
+                    <p>Nilai $17$ tercapai oleh papan valid: baris 1: $(5,4,1,2,3)$, baris 2: $(4,3,2,5,1)$, baris 3: $(2,1,4,3,5)$, baris 4: $(3,2,\mathbf{5},1,4)$, baris 5: $(1,\mathbf{5},\mathbf{3},\mathbf{4},2)$, dengan $S = 5+5+3+4 = \mathbf{17}$.</p>
+                    <div class="kesimpulan">Jadi, nilai terbesar dari $S$ adalah <strong>$17$</strong>.</div>
+                </div>
+            </details>
+        </article>
     </main>
+
+    <script>
+        (function () {
+            function renderDiagrams() {
+                if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+                const ca20 = document.getElementById("geo-ktom1603-a20");
+                if (ca20 && !ca20.querySelector("svg")) {
+                    const g20 = new GeoSVG(ca20, { width: 220, height: 215 });
+                    const grid = [[5, 4, 1, 2, 3], [4, 3, 2, 5, 1], [2, 1, 4, 3, 5], [3, 2, 5, 1, 4], [1, 5, 3, 4, 2]];
+                    const gx = 20, gy = 15, cell = 36;
+                    for (let r = 0; r < 5; r++) {
+                        for (let c = 0; c < 5; c++) {
+                            const x = gx + c * cell, y = gy + r * cell, val = grid[r][c];
+                            const isDiag = r === c || r + c === 4, isTarget = r > c && r + c > 4;
+                            let fill = "none", stroke = "#94a3b8", col = "var(--text-main)";
+                            if (isTarget) { fill = "rgba(5,150,105,0.22)"; stroke = "#059669"; col = "#059669"; }
+                            else if (isDiag) { fill = "rgba(79,70,229,0.12)"; stroke = "#4f46e5"; col = "#4f46e5"; }
+                            g20.buatPersegi(x, y, cell, { stroke, fill, strokeWidth: isTarget ? 1.8 : 1.1 });
+                            g20.buatTeks(x + cell / 2, y + cell / 2, String(val), { color: col, fontSize: 13, fontWeight: "bold" });
+                        }
+                    }
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+            else renderDiagrams();
+        })();
+    </script>
 
     <script src="../../scr/script.js"></script>
 </body>

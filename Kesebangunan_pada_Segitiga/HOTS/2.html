@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesebangunan pada Segitiga - Soal HOTS (Bagian 2)</title>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+  <!-- GeoSVG.js -->
+  <script src="https://rawcdn.githack.com/KulikMath/GeoSVG/main/GeoSVG.js"></script>
+
+  <!-- Style Blog -->
+  <link rel="stylesheet" href="../../scr/style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="home-btn">🏠 HOME</a>
+      <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header Soal -->
+    <div class="page-header">
+      <p class="intro-text">
+        Berikut adalah soal tingkat <span id="auto-level" class="level-highlight">...</span>
+        materi <span class="topic-highlight">Kesebangunan pada Segitiga</span>
+      </p>
+      <div id="level-nav" class="level-nav"></div>
+    </div>
+
+    <!-- Pagination Atas (Otomatis) -->
+    <div class="pagination-wrapper" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
+
+    <!-- SOAL 18 -->
+    <article class="soal-item" id="18">
+      <div class="soal-header">
+        <div class="soal-no">No. 18</div>
+        <div class="soal-sumber"><strong>Sumber:</strong> <a href="../../Arsip_Soal/KTOM/KTOM Maret 2016.html#A10">KTOM Maret 2016 (Bagian A No. 10)</a></div>
+      </div>
+      <div class="soal-teks">
+        <p>Diberikan segitiga $ABC$ dengan $AB = 5$ dan $AC = \sqrt{24}$. Titik $D$ terletak pada segmen $BC$ sedemikian sehingga $BD = \sqrt{7}$ dan $DC = \sqrt{6}$. Garis tinggi segitiga $ABC$ dari titik $B$ memotong $AD$ di titik $E$. Jika panjang $CE$ adalah $x$, tentukan nilai dari $30x^{2}$.</p>
+      </div>
+      <details class="pembahasan-box">
+        <summary>Pembahasan (Jawaban: $250$)</summary>
+        <div class="pembahasan-isi">
+          <div class="geo-svg-container" id="geo-ktom1603-a10" style="display: flex; justify-content: center; margin: 0 auto 1rem auto;"></div>
+          <p>Karena $AB^{2} - BD^{2} = 25 - 7 = 18 = 24 - 6 = AC^{2} - DC^{2}$, maka $AD \perp BC$ dengan $AD = \sqrt{18} = 3\sqrt{2}$.</p>
+          <p>Dari kesebangunan $\triangle BDE \sim \triangle ADC$, diperoleh $DE = \frac{BD \cdot DC}{AD} = \frac{\sqrt{42}}{\sqrt{18}} = \sqrt{\frac{7}{3}}$. Pada segitiga siku-siku $\triangle EDC$, berlaku $x^2 = CE^2 = \frac{7}{3} + 6 = \frac{25}{3}$, sehingga $30x^2 = \mathbf{250}$.</p>
+          <div class="kesimpulan">Jadi, nilai dari $30x^{2}$ adalah <strong>$250$</strong>.</div>
+        </div>
+      </details>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      function renderDiagrams() {
+        if (typeof GeoSVG === "undefined") { setTimeout(renderDiagrams, 100); return; }
+        const ca10 = document.getElementById("geo-ktom1603-a10");
+        if (ca10 && !ca10.querySelector("svg")) {
+          const g10 = new GeoSVG(ca10, { width: 280, height: 225 });
+          const s = 38, dx = 140, dy = 195;
+          const pt = (x, y) => ({ x: dx + x * s, y: dy - y * s });
+          const sq7 = Math.sqrt(7), sq6 = Math.sqrt(6), sq18 = Math.sqrt(18), deVal = Math.sqrt(7 / 3);
+          const D = pt(0, 0), B = pt(-sq7, 0), C = pt(sq6, 0), A = pt(0, sq18), E = pt(0, deVal);
+          const tF = (sq7 + sq6) / (4 * sq6);
+          const F = { x: C.x + tF * (A.x - C.x), y: C.y + tF * (A.y - C.y) };
+          g10.buatPoligon([A, B, C], { stroke: "var(--text-main)", fill: "rgba(37,99,235,0.06)", strokeWidth: 1.6 });
+          g10.buatSegmen(A, D, { stroke: "#4f46e5", strokeWidth: 1.4, dashArray: "4,3" });
+          g10.buatSegmen(B, F, { stroke: "#0284c7", strokeWidth: 1.4 });
+          g10.buatSegmen(C, E, { stroke: "#059669", strokeWidth: 1.8 });
+          g10.buatSiku(A, D, C, { size: 9, stroke: "#4f46e5", strokeWidth: 1.2 });
+          g10.buatSiku(B, F, C, { size: 9, stroke: "#0284c7", strokeWidth: 1.2 });
+          g10.buatTitik(A, { label: "A", labelPosition: "top-center", size: 2.0, color: "var(--text-main)" });
+          g10.buatTitik(B, { label: "B", labelPosition: "bottom-left", size: 2.0, color: "var(--text-main)" });
+          g10.buatTitik(C, { label: "C", labelPosition: "bottom-right", size: 2.0, color: "var(--text-main)" });
+          g10.buatTitik(D, { label: "D", labelPosition: "bottom-center", size: 2.0, color: "#4f46e5" });
+          g10.buatTitik(E, { label: "E", labelPosition: "top-left", size: 2.1, color: "#059669" });
+          g10.buatTitik(F, { label: "F", labelPosition: "top-right", size: 2.0, color: "#0284c7" });
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDiagrams);
+      else renderDiagrams();
+    })();
+  </script>
+
+  <script src="../../scr/script.js"></script>
+</body>
+
+</html>
